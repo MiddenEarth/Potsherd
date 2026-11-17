@@ -30,19 +30,19 @@
 </head>
 
 <body>
-<h2>USDA Soil Survey — 1 km Radius</h2>
-<div id="map"></div>
 
 <!-- Load Leaflet first -->
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-
 <!-- Load the WMS clipping plugin -->
 <script src="https://cdn.jsdelivr.net/gh/amanchry/leaflet-wms-crop@latest/leaflet-wms-crop.js"></script>
 
+
+    <h2>USDA Soil Survey — 1 km Radius</h2>
+        <div id="map"></div>
 <script>
     // Center coordinates: [latitude, longitude]
     const center = [34.26833935, -118.50189743];
-    const radius = 1000;
+    const radius = 2000;
     const earthRadius = 6371000;
 
     // Create the map

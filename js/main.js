@@ -1,20 +1,58 @@
+// Class imports
 import "./map.js"
-
 import "./draw.js"
-
 import "./buttons.js"
 
+// Data Imports
 import {drawingList} from "./draw.js";
 import {fetchMapData} from "./sda.js";
 import {map} from "./map.js"
 
-document.getElementById("getSoilData").addEventListener("click", async function (e) {
-    e.preventDefault();
+const SDA_URL = "https://SDMDataAccess.sc.egov.usda.gov/Tabular/post.rest";
+
+
+
+// EVENTS -----------------------------------------------------------------------------------------------------------
+document.getElementById("getSoilData")
+    .addEventListener("click", async function (e) {
+        e.preventDefault();
+
+        // Need Try-Catch in case getSoilData fails, QuerySoilByMukey() still works.
+        try {
+
+            // Gets Soil Data
+            await getSoilData();
+
+            // Queries Soil Text Data
+            const q = await QuerySoilTextData("456029");
+            console.log('QUERY: ', q);
+
+        } catch (error) { console.log("Soil-data operation failed:", error); }
+});
+
+
+
+// FUNCTIONS --------------------------------------------------------------------------------------------------------
+
+// !!! Get Soil GeoJSON for Map -------------------------------------------------------------------------------------
+async function getSoilData() {
+
     const firstDrawing = drawingList[0];
 
     let userArea;
 
-    if (firstDrawing.isCircle) {
+    // Polygon
+    // if (firstDrawing.radius = null) {
+    //
+    // }
+    //
+    // Square
+    // if (firstDrawing.radius = null) {
+    //
+    // }
+
+    // Circle
+    if (firstDrawing.radius != null) {
 
         userArea = turf.circle(
             firstDrawing.coordinates,
@@ -24,12 +62,6 @@ document.getElementById("getSoilData").addEventListener("click", async function 
                 units: "meters"
             }
         );
-
-    } else {
-        userArea = turf.polygon(
-            firstDrawing.coordinates
-        );
-
     }
 
     console.log(userArea);
@@ -95,124 +127,47 @@ document.getElementById("getSoilData").addEventListener("click", async function 
     const mapUnitNames = await response.json();
 
     console.log("Map unit names:", mapUnitNames);
-});
+}
 
+// !!! Get Soil Text Data ----------------------------------------------------------------------------------------
+async function QuerySoilTextData(mukey) {
+    const sql = `
+        SELECT
+            c.mukey,
+            c.cokey,
+            c.compname,
+            c.comppct_r,
+            h.hzdept_r,
+            h.hzdepb_r,
+            h.om_r,
+            h.ph1to1h2o_r,
+            h.sandtotal_r,
+            h.silttotal_r,
+            h.claytotal_r,
+            h.siltfine_r
+        FROM component AS c
+        JOIN chorizon AS h
+            ON c.cokey = h.cokey
+        WHERE c.mukey = ${Number(mukey)}
+        ORDER BY c.comppct_r DESC, h.hzdept_r;
+    `;
 
-/*
-import { fetchMapData } from "./sda.js";
-import {map} from "./map.js"
-// Pass Leaflet's current visible map bounds
-const soilData = await fetchMapData(map.getBounds());
+    const response = await fetch(SDA_URL, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/x-www-form-urlencoded"
+        },
+        body: new URLSearchParams({
+            SERVICE: "query",
+            REQUEST: "query",
+            QUERY: sql,
+            FORMAT: "JSON+COLUMNNAME"
+        })
+    });
 
-// Convert the GeoJSON into a Leaflet layer
-const soilLayer = L.geoJSON(soilData, {
-    style: {
-        color: "blue",
-        weight: 2,
-        fillOpacity: 0.1
+    if (!response.ok) {
+        throw new Error(`SDA request failed: ${response.status}`);
     }
-});
 
-// Display it
-soilLayer.addTo(map);
-
-
-console.log(soilData);
-console.log("\n\n");
-console.log(soilData.features);
-console.log("\n\nlength");
-console.log(soilData.features[0]);
-
-
-// Circle center: [longitude, latitude]
-const center = [-118.5286373, 34.2454653];
-
-// Create a 200-meter circle
-const userCircle = turf.circle(center, 200, {
-    steps: 64,
-    units: "meters"
-});
-
-// Find USDA polygons intersecting the circle
-const filteredFeatures = soilData.features.filter(feature => {
-    return turf.booleanIntersects(feature, userCircle);
-});
-
-// Create a new GeoJSON FeatureCollection
-const filteredSoil = {
-    type: "FeatureCollection",
-    features: filteredFeatures
-};
-
-console.log("Intersecting polygons:", filteredFeatures.length);
-
-// Display results on Leaflet
-L.geoJSON(filteredSoil, {
-    style: {
-        color: "red",
-        weight: 2,
-        fillOpacity: 0.2
-    }
-}).addTo(map);
-
-// Display the test circle
-L.geoJSON(userCircle, {
-    style: {
-        color: "blue",
-        fillOpacity: 0.1
-    }
-}).addTo(map);
-
-// First polygon's coordinates
-console.log(soilData.features[0].geometry);
-
-// First polygon's additional information
-console.log(soilData.features[0].properties);
-
-
-import { fetchSoilComposition } from "./sda.js";
-
-// Extract MUKEYs from intersecting polygons
-const mukeys = filteredFeatures.map(
-    feature => Number(feature.properties.mukey)
-);
-
-// Fetch their soil composition
-const composition = await fetchSoilComposition(mukeys);
-
-console.log("Soil composition:", composition);
-
-// Display intersecting soil polygons
-const compositionLayer = L.geoJSON(filteredSoil, {
-    style: {
-        color: "red",
-        weight: 2,
-        fillColor: "orange",
-        fillOpacity: 0.4
-    },
-
-    // Show information when clicking a polygon
-    onEachFeature: function(feature, layer) {
-        const properties = feature.properties;
-
-        layer.bindPopup(`
-            <b>Map Unit:</b> ${properties.musym}<br>
-            <b>MUKEY:</b> ${properties.mukey}<br>
-            <b>Area:</b> ${properties.muareaacres} acres
-        `);
-    }
-});
-
-compositionLayer.addTo(map);
-
-// Display the 200-meter circle
-L.geoJSON(userCircle, {
-    style: {
-        color: "blue",
-        weight: 2,
-        fillOpacity: 0
-    }
-}).addTo(map);
-
-// Zoom to the circle
-map.fitBounds(L.geoJSON(userCircle).getBounds());*/
+    return await response.json();
+}

@@ -6,6 +6,7 @@ export let drawingList = [];
 
 // Group that stores all user drawings
 const drawnItems = new L.FeatureGroup();
+
 //Adding a layer for the drawn items
 map.addLayer(drawnItems);
 
@@ -39,21 +40,30 @@ map.on(L.Draw.Event.CREATED, function(event) {
 
     //Saving the coordinates of the drawn item
     let drawing = {
-        isCircle:false,
+        name:"",
         coordinates:[],
         radius:null,
         drawingID:id
     }
 
+    // Checks if is circle, then makes circle geoJSON
     if (layer instanceof L.Circle) {
-        drawing.isCircle = true;
         const center = layer.getLatLng();
+        drawing.name = "Circle";
         drawing.coordinates = [center.lng, center.lat];
         drawing.radius = layer.getRadius();
     }else {
         const geoJSON = layer.toGeoJSON();
         drawing.coordinates = geoJSON.geometry.coordinates;
     }
+
+    // Checks if is Polygon, then makes Polygon geoJSON
+    if (layer instanceof L.polygon) {
+        drawing.name = "Polygon";
+        drawing.radius = null;
+        drawing.coordinates = layer.getLatLngs();
+    }
+
     drawingList.push(drawing);
     layer.drawingID = id;
 
@@ -72,7 +82,6 @@ map.on(L.Draw.Event.EDITED, function(event) {
         const id = layer.drawingID;
         // Replace the existing object
         drawingList[id] = {
-            isCircle: layer instanceof L.Circle,
             coordinates: layer.toGeoJSON().geometry.coordinates,
             radius: layer instanceof L.Circle ? layer.getRadius() : null,
             drawingID: id

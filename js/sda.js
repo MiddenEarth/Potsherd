@@ -1,4 +1,4 @@
-
+export const SDA_URL = "https://SDMDataAccess.sc.egov.usda.gov";
 export async function fetchMapData(bbox) {
 
     // Get the map boundaries
