@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="65f3ff68-745f-480f-a229-8d4993eb249d" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/index.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/js/buttons.js" beforeDir="false" afterPath="$PROJECT_DIR$/js/buttons.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/js/draw.js" beforeDir="false" afterPath="$PROJECT_DIR$/js/draw.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/js/main.js" beforeDir="false" afterPath="$PROJECT_DIR$/js/main.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/js/map.js" beforeDir="false" afterPath="$PROJECT_DIR$/js/map.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/js/sda.js" beforeDir="false" afterPath="$PROJECT_DIR$/js/sda.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/script.js" beforeDir="false" afterPath="$PROJECT_DIR$/script.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/test.html" beforeDir="false" afterPath="$PROJECT_DIR$/test.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/testing.html" beforeDir="false" afterPath="$PROJECT_DIR$/testing.html" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$/Potsherd" value="UTM" />
+      </map>
+    </option>
+    <option name="RECENT_COMMON_BRANCH" value="SqlJSON" />
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+    <option name="ROOT_SYNC" value="SYNC" />
+  </component>
+  <component name="McpProjectServerCommands">
+    <commands />
+    <urls />
+  </component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="3.4909681739853114E-33" />
+      <entry key="MS500" value="3.473822729328751E-7" />
+      <entry key="S2" value="0.08054363397753929" />
+      <entry key="S5" value="1.5220203229064808" />
+      <entry key="S10" value="4.432658019068964" />
+      <entry key="S30" value="11.334675887435466" />
+      <entry key="S60" value="16.567282615893753" />
+      <entry key="M2" value="23.89086413642086" />
+      <entry key="M5" value="38.350714482637805" />
+      <entry key="M10" value="51.19801288598938" />
+      <entry key="M15" value="59.94137211840565" />
+      <entry key="M30" value="79.98796903624473" />
+      <entry key="H1" value="110.94471142282339" />
+      <entry key="H2" value="154.33802654554987" />
+      <entry key="H4" value="199.30209390356785" />
+      <entry key="D1" value="263.5475433455311" />
+      <entry key="W1" value="278.3889027363391" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.0" />
+      <entry key="S10" value="1.0000000000005074" />
+      <entry key="S30" value="1.0000798448949397" />
+      <entry key="S60" value="1.0092783881126355" />
+      <entry key="M2" value="1.1194771032027129" />
+      <entry key="M5" value="1.7372547647850023" />
+      <entry key="M10" value="2.5294545868128844" />
+      <entry key="M15" value="3.0247834315739075" />
+      <entry key="M30" value="3.7751813932305915" />
+      <entry key="H1" value="4.307247612701172" />
+      <entry key="H2" value="4.629942638234858" />
+      <entry key="H4" value="4.808521369182714" />
+      <entry key="D1" value="4.967141759083487" />
+      <entry key="W1" value="4.995282144700498" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="0.0014904875087505451" />
+      <entry key="MS500" value="0.27206081133162846" />
+      <entry key="S2" value="0.7986600601700575" />
+      <entry key="S5" value="2.3758666462288756" />
+      <entry key="S10" value="5.335061655694148" />
+      <entry key="S30" value="12.276137600444196" />
+      <entry key="S60" value="17.534544408693243" />
+      <entry key="M2" value="24.97810793335719" />
+      <entry key="M5" value="40.05387385814502" />
+      <entry key="M10" value="53.694829191226496" />
+      <entry key="M15" value="62.9368763918091" />
+      <entry key="M30" value="83.74131534211953" />
+      <entry key="H1" value="115.23731900032755" />
+      <entry key="H2" value="158.95884602636858" />
+      <entry key="H4" value="204.10527115663072" />
+      <entry key="D1" value="268.5136214059765" />
+      <entry key="W1" value="283.3840273476016" />
+    </decayedShown>
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;customColor&quot;: &quot;&quot;,
+  &quot;associatedIndex&quot;: 5
+}</component>
+  <component name="ProjectId" id="3KOTGnJSL0nuBgThgmlEH9DtI5U" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;JavaScript Debug.index.html.executor&quot;: &quot;Run&quot;,
+    &quot;JavaScript Debug.testing.html.executor&quot;: &quot;Run&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;Node.js.UTM.js.executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;SqlJSON&quot;,
+    &quot;git.auto.fetch.suggestion.counter&quot;: &quot;3&quot;,
+    &quot;javascript.preferred.runtime.type.id&quot;: &quot;node&quot;,
+    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;reference.settings.ide.settings.web.browsers&quot;,
+    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;
+  }
+}</component>
+  <component name="RunManager" selected="JavaScript Debug.testing.html">
+    <configuration name="index.html" type="JavascriptDebugType" nameIsGenerated="true" engineId="98ca6316-2f89-46d9-a9e5-fa9e2b0625b3" uri="http://localhost:63342/Potsherd/index.html" useBuiltInWebServerPort="true">
+      <method v="2" />
+    </configuration>
+    <configuration name="testing.html" type="JavascriptDebugType" temporary="true" nameIsGenerated="true" uri="http://localhost:63342/Potsherd/testing.html" useBuiltInWebServerPort="true">
+      <method v="2" />
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="JavaScript Debug.testing.html" />
+      </list>
+    </recent_temporary>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-js-predefined-d6986cc7102b-4abd2a77f808-JavaScript-WS-262.10315.144" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="65f3ff68-745f-480f-a229-8d4993eb249d" name="Changes" comment="" />
+      <created>1791427521400</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1791427521400</updated>
+      <workItem from="1791427522474" duration="36000" />
+      <workItem from="1791427562641" duration="2128000" />
+      <workItem from="1791856192307" duration="1179000" />
+      <workItem from="1792029754007" duration="1628000" />
+      <workItem from="1792610570016" duration="60000" />
+      <workItem from="1792610737255" duration="6000" />
+      <workItem from="1793241334372" duration="3484000" />
+      <workItem from="1793488251605" duration="1905000" />
+      <workItem from="1793491571276" duration="950000" />
+      <workItem from="1793653067958" duration="176000" />
+      <workItem from="1793653254767" duration="3080000" />
+      <workItem from="1793674574961" duration="5493000" />
+      <workItem from="1793818538620" duration="6982000" />
+      <workItem from="1793848043045" duration="5072000" />
+      <workItem from="1793940348498" duration="328000" />
+      <workItem from="1794277998339" duration="3474000" />
+      <workItem from="1794883052265" duration="2483000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State>
+              <option name="FILTERS">
+                <map>
+                  <entry key="branch">
+                    <value>
+                      <list>
+                        <option value="SqlJSON" />
+                      </list>
+                    </value>
+                  </entry>
+                </map>
+              </option>
+            </State>
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+</project>

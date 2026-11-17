@@ -1,0 +1,114 @@
+Index: index.html
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+><!DOCTYPE html>\r\n<html lang=\"en\">\r\n\r\n<head>\r\n    <meta charset=\"UTF-8\" />\r\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\r\n    <title>Potshed</title>\r\n    <script type=\"module\" src=\"https://js.arcgis.com/5.1/\"></script>\r\n    <link rel=\"stylesheet\" href=\"style.css\">\r\n    <link rel=\"stylesheet\" href=\"https://unpkg.com/leaflet@1.9.4/dist/leaflet.css\" integrity=\"sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=\" crossorigin=\"\" />\r\n<script src=\"https://unpkg.com/leaflet@1.9.4/dist/leaflet.js\" integrity=\"sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=\" crossorigin=\"\"></script>\r\n\r\n</head>\r\n\r\n\r\n<body>\r\n<h1 class=\"map-title\">Potsherd Map</h1>\r\n<nav>\r\n    <ul>\r\n        <li><a href=\"index.html\">Home</a></li>\r\n        <li><a href=\"about.html\">About</a></li>\r\n        <li><a href=\"contact.html\">Contact</a></li>\r\n    </ul>\r\n</nav>\r\n<div class=\"map-container\">\r\n    <div id=\"form-container\">\r\n\r\n        <form id=\"coordinate-form\">\r\n            <label for=\"latitude\">Enter Latitude:</label>\r\n            <input type=\"text\" id=\"latitude\" name=\"latitude\" required minlength=\"4\" maxlength=\"8\" size=\"10\" placeholder=\"Enter Latitude\"/>\r\n\r\n            <label for=\"longitude\">Enter Longitude:</label>\r\n            <input type=\"text\" id=\"longitude\" name=\"longitude\" required minlength=\"4\" maxlength=\"8\" size=\"10\" placeholder=\"Enter Longitude\"/>\r\n\r\n            <button class=\"submit-button\" id=\"submit-button\" type=\"button\">Submit</button>\r\n            <button class=\"convert-button\" id=\"convert-button\" type=\"button\">Convert</button><br>\r\n\r\n            <output name=\"zone\" for=\"zone\" id=\"zone\"></output><br>\r\n            <output name=\"easting\" for=\"easting\" id=\"easting\"></output><br>\r\n            <output name=\"northing\" for=\"northing\" id=\"northing\"></output><br>\r\n        </form>\r\n\r\n        <form id='circle-form'>\r\n            <label for=\"buffer\">Enter Buffer for circle in meters</label>\r\n            <input type=\"text\"\r\n                   id=\"buffer\"\r\n                   name=\"buffer\"\r\n                   required\r\n                   minlength=\"4\"\r\n                   maxlength=\"8\"\r\n                   size=\"10\"\r\n                   placeholder=\"Enter circle_longitude\"/>\r\n            <button class=\"submit-button\" id=\"circle-button\" type=\"button\">make circle</button>\r\n        </form>\r\n\r\n        <form id='polygon-form'>\r\n            <button class=\"submit-button\" id=\"add-list\" type=\"button\">add coords</button>\r\n            <button class=\"submit-button\" id=\"make-list\" type=\"button\">make polygon</button>\r\n            <button class=\"submit-button\" id=\"clear-list\" type=\"button\">clear</button>\r\n            <ul id=\"theList\"></ul>\r\n            <button class=\"copy-list\" id=\"copy-list\" type=\"button\">copy list to clipboard</button>\r\n            <input type=\"text\" id=\"import-input\">\r\n            <button class=\"import-list\" id=\"import-list\" type=\"button\">import list</button>\r\n        </form>\r\n    </div>\r\n    <div id=\"map\"></div>\r\n\r\n</div>\r\n<script src=\"script.js\"></script>\r\n</body>\r\n\r\n\r\n</html>\r\n
+===================================================================
+diff --git a/index.html b/index.html
+--- a/index.html	(revision 171497049797b626b753954acc744189be411b72)
++++ b/index.html	(date 1791428016335)
+@@ -23,48 +23,64 @@
+     </ul>
+ </nav>
+ <div class="map-container">
+-    <div id="form-container">
+-
+-        <form id="coordinate-form">
+-            <label for="latitude">Enter Latitude:</label>
+-            <input type="text" id="latitude" name="latitude" required minlength="4" maxlength="8" size="10" placeholder="Enter Latitude"/>
+-
+-            <label for="longitude">Enter Longitude:</label>
+-            <input type="text" id="longitude" name="longitude" required minlength="4" maxlength="8" size="10" placeholder="Enter Longitude"/>
+-
+-            <button class="submit-button" id="submit-button" type="button">Submit</button>
+-            <button class="convert-button" id="convert-button" type="button">Convert</button><br>
+-
+-            <output name="zone" for="zone" id="zone"></output><br>
+-            <output name="easting" for="easting" id="easting"></output><br>
+-            <output name="northing" for="northing" id="northing"></output><br>
+-        </form>
+-
+-        <form id='circle-form'>
+-            <label for="buffer">Enter Buffer for circle in meters</label>
+-            <input type="text"
+-                   id="buffer"
+-                   name="buffer"
+-                   required
+-                   minlength="4"
+-                   maxlength="8"
+-                   size="10"
+-                   placeholder="Enter circle_longitude"/>
+-            <button class="submit-button" id="circle-button" type="button">make circle</button>
+-        </form>
+-
+-        <form id='polygon-form'>
+-            <button class="submit-button" id="add-list" type="button">add coords</button>
+-            <button class="submit-button" id="make-list" type="button">make polygon</button>
+-            <button class="submit-button" id="clear-list" type="button">clear</button>
+-            <ul id="theList"></ul>
+-            <button class="copy-list" id="copy-list" type="button">copy list to clipboard</button>
+-            <input type="text" id="import-input">
+-            <button class="import-list" id="import-list" type="button">import list</button>
+-        </form>
+-    </div>
++    <form id="coordinate-form">
++        <label for="latitude">Enter Latitude:</label>
++        <input type="text"
++               id="latitude"
++               name="latitude"
++               required
++               minlength="4"
++               maxlength="8"
++               size="10"
++               placeholder="Enter Latitude"/>
++        <label for="longitude">Enter Longitude:</label>
++        <input type="text"
++               id="longitude"
++               name="longitude"
++               required
++               minlength="4"
++               maxlength="8"
++               size="10"
++               placeholder="Enter Longitude"/>
++        <button class="submit-button" id="submit-button" type="button">Submit</button>
++        <button class="convert-button" id="convert-button" type="button">Convert</button><br>
++        <output name="zone" for="zone" id="zone"></output><br>
++        <output name="easting" for="easting" id="easting"></output><br>
++        <output name="northing" for="northing" id="northing"></output><br>
++        <label for="buffer">Enter Buffer for circle in meters</label>
++        <input type="text"
++               id="buffer"
++               name="buffer"
++               required
++               minlength="4"
++               maxlength="8"
++               size="10"
++               placeholder="Enter circle_longitude"/>
++        <button class="submit-button" id="circle-button" type="button">make circle</button>
++        <label for="latitude-list">Enter Latitude:</label>
++        <input type="text"
++               id="latitude-list"
++               name="latitude-list"
++               required
++               minlength="4"
++               maxlength="8"
++               size="10"
++               placeholder="Enter Latitude"/>
++        <label for="latitude-list">Enter Longitude:</label>
++        <input type="text"
++               id="longitude-list"
++               name="longitude-list"
++               required
++               minlength="4"
++               maxlength="8"
++               size="10"
++               placeholder="Enter Longitude"/>
++        <button class="submit-button" id="add-list" type="button">add coords</button>
++        <button class="submit-button" id="make-list" type="button">make polygon</button>
++        <button class="submit-button" id="clear-list" type="button">clear</button>
++
++    </form>
+     <div id="map"></div>
+-
+ </div>
+ <script src="script.js"></script>
+ </body>
