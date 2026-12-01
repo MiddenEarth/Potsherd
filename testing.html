@@ -14,17 +14,21 @@
 
     <!-- LIBRARIES ----------------------------------------------------------------------------------------- -->
     <!-- Leaflet -->
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+          integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+          crossorigin=""/>
     <!-- Leaflet.draw -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.4/leaflet.draw.css">
-    <!-- Cropping WMS -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.4/leaflet.draw.css">
+    <!-- Cropping WMS plugin -->
     <script src="https://cdn.jsdelivr.net/gh/amanchry/leaflet-wms-crop@latest/leaflet-wms-crop.js"></script>
     <!-- turf.js -->
     <script src="https://cdn.jsdelivr.net/npm/@turf/turf@7/turf.min.js"></script>
     <!-- --------------------------------------------------------------------------------------------------- -->
 
     <!-- Script link -->
-    <script type="module" src="./main.js"></script>
+<!--    <script type="module" src="./main.js"></script>-->
 </head>
 
 
@@ -54,7 +58,6 @@
                 <option value="googleEarth">Google Earth</option>
                 <option value="USDATopological">USDA Topological</option>
             </select>
-<!--            <button class="convert-button" id="convert-button" type="button">Convert</button><br>-->
 
             <output name="zone" for="zone" id="zone"></output><br>
             <output name="easting" for="easting" id="easting"></output><br>
@@ -68,17 +71,20 @@
                 <option value="Polygon">Square</option>
                 <option value="Polygon">Polyline</option>
             </select>
+            
+<!--        Data Pull Selection     -->
+            <select name="Data Selection" id="dataSelection">
+                <option value="ecoRegions">RESOLVE Ecoregions</option>
+                <option value="sdaData">SDA Soil Data</option>
+            </select>
+            
         </form>
 
         <form id='polygon-form'>
 
-<!--            <button class="submit-button" id="add-list" type="button">add coords</button>-->
-<!--            <button class="submit-button" id="make-list" type="button">make polygon</button>-->
             <button class="submit-button" id="clear-list" type="button">clear</button>
             <ul id="theList"></ul>
-<!--            <button class="copy-list" id="copy-list" type="button">copy list to clipboard</button>-->
             <input type="text" id="import-input">
-<!--            <button class="import-list" id="import-list" type="button">import list</button>-->
             <button type="button" id="getSoilData">Get Soil Data</button>
         </form>
     </div>

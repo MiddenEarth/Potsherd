@@ -4,21 +4,27 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="65f3ff68-745f-480f-a229-8d4993eb249d" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/index.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/js/buttons.js" beforeDir="false" afterPath="$PROJECT_DIR$/js/buttons.js" afterDir="false" />
+    <list default="true" id="65f3ff68-745f-480f-a229-8d4993eb249d" name="Changes" comment="Server Installation">
+      <change afterPath="$PROJECT_DIR$/js/WFSQuery.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/js/WMSQuery.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/js/draw.js" beforeDir="false" afterPath="$PROJECT_DIR$/js/draw.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/js/main.js" beforeDir="false" afterPath="$PROJECT_DIR$/js/main.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/js/map.js" beforeDir="false" afterPath="$PROJECT_DIR$/js/map.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/js/sda.js" beforeDir="false" afterPath="$PROJECT_DIR$/js/sda.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/script.js" beforeDir="false" afterPath="$PROJECT_DIR$/script.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/test.html" beforeDir="false" afterPath="$PROJECT_DIR$/test.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/js/sda.js" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/testing.html" beforeDir="false" afterPath="$PROJECT_DIR$/testing.html" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="JavaScript File" />
+      </list>
+    </option>
   </component>
   <component name="Git.Settings">
     <option name="RECENT_BRANCH_BY_REPOSITORY">
@@ -30,67 +36,79 @@
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
     <option name="ROOT_SYNC" value="SYNC" />
   </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;car-cus&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/MiddenEarth/Potsherd&quot;,
+    &quot;accountId&quot;: &quot;132dbe54-69a7-42be-9aaa-e9a231f0be91&quot;
+  }
+}</component>
   <component name="McpProjectServerCommands">
     <commands />
     <urls />
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="3.4909681739853114E-33" />
-      <entry key="MS500" value="3.473822729328751E-7" />
-      <entry key="S2" value="0.08054363397753929" />
-      <entry key="S5" value="1.5220203229064808" />
-      <entry key="S10" value="4.432658019068964" />
-      <entry key="S30" value="11.334675887435466" />
-      <entry key="S60" value="16.567282615893753" />
-      <entry key="M2" value="23.89086413642086" />
-      <entry key="M5" value="38.350714482637805" />
-      <entry key="M10" value="51.19801288598938" />
-      <entry key="M15" value="59.94137211840565" />
-      <entry key="M30" value="79.98796903624473" />
-      <entry key="H1" value="110.94471142282339" />
-      <entry key="H2" value="154.33802654554987" />
-      <entry key="H4" value="199.30209390356785" />
-      <entry key="D1" value="263.5475433455311" />
-      <entry key="W1" value="278.3889027363391" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.000000000000349" />
+      <entry key="S2" value="1.000926135298639" />
+      <entry key="S5" value="1.0869307661458" />
+      <entry key="S10" value="1.412135220683654" />
+      <entry key="S30" value="2.4134498483515925" />
+      <entry key="S60" value="4.362382226618643" />
+      <entry key="M2" value="10.072670652236352" />
+      <entry key="M5" value="25.508939588216265" />
+      <entry key="M10" value="40.42578511069535" />
+      <entry key="M15" value="51.84045949925379" />
+      <entry key="M30" value="82.56041217809002" />
+      <entry key="H1" value="137.54266435122557" />
+      <entry key="H2" value="227.58839792067178" />
+      <entry key="H4" value="337.9840617541199" />
+      <entry key="D1" value="528.4346375974661" />
+      <entry key="W1" value="578.0511849389243" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.0" />
-      <entry key="S5" value="1.0" />
-      <entry key="S10" value="1.0000000000005074" />
-      <entry key="S30" value="1.0000798448949397" />
-      <entry key="S60" value="1.0092783881126355" />
-      <entry key="M2" value="1.1194771032027129" />
-      <entry key="M5" value="1.7372547647850023" />
-      <entry key="M10" value="2.5294545868128844" />
-      <entry key="M15" value="3.0247834315739075" />
-      <entry key="M30" value="3.7751813932305915" />
-      <entry key="H1" value="4.307247612701172" />
-      <entry key="H2" value="4.629942638234858" />
-      <entry key="H4" value="4.808521369182714" />
-      <entry key="D1" value="4.967141759083487" />
-      <entry key="W1" value="4.995282144700498" />
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="1.548742299527493E-96" />
+      <entry key="S2" value="1.1155647684601615E-24" />
+      <entry key="S5" value="2.6242059508982124E-10" />
+      <entry key="S10" value="1.619940182088428E-5" />
+      <entry key="S30" value="0.025398000943959984" />
+      <entry key="S60" value="0.1707243659566028" />
+      <entry key="M2" value="0.5425708696840391" />
+      <entry key="M5" value="1.3848701939891932" />
+      <entry key="M10" value="2.130138654733721" />
+      <entry key="M15" value="2.6559752193643846" />
+      <entry key="M30" value="3.945473288495646" />
+      <entry key="H1" value="6.412736228357784" />
+      <entry key="H2" value="10.14912376884" />
+      <entry key="H4" value="13.840603127488038" />
+      <entry key="D1" value="18.735206359553725" />
+      <entry key="W1" value="19.812325864035248" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.0014904875087505451" />
-      <entry key="MS500" value="0.27206081133162846" />
-      <entry key="S2" value="0.7986600601700575" />
-      <entry key="S5" value="2.3758666462288756" />
-      <entry key="S10" value="5.335061655694148" />
-      <entry key="S30" value="12.276137600444196" />
-      <entry key="S60" value="17.534544408693243" />
-      <entry key="M2" value="24.97810793335719" />
-      <entry key="M5" value="40.05387385814502" />
-      <entry key="M10" value="53.694829191226496" />
-      <entry key="M15" value="62.9368763918091" />
-      <entry key="M30" value="83.74131534211953" />
-      <entry key="H1" value="115.23731900032755" />
-      <entry key="H2" value="158.95884602636858" />
-      <entry key="H4" value="204.10527115663072" />
-      <entry key="D1" value="268.5136214059765" />
-      <entry key="W1" value="283.3840273476016" />
+      <entry key="MS100" value="0.0216423354392332" />
+      <entry key="MS500" value="0.4645803371256029" />
+      <entry key="S2" value="0.8263512198433967" />
+      <entry key="S5" value="1.007126983373497" />
+      <entry key="S10" value="1.3606903238062769" />
+      <entry key="S30" value="2.4117719293622044" />
+      <entry key="S60" value="4.5112027624759135" />
+      <entry key="M2" value="10.590600219061116" />
+      <entry key="M5" value="26.868657035141837" />
+      <entry key="M10" value="42.53615708040278" />
+      <entry key="M15" value="54.47999868842436" />
+      <entry key="M30" value="86.49367218910997" />
+      <entry key="H1" value="143.94495549042566" />
+      <entry key="H2" value="237.72823623332965" />
+      <entry key="H4" value="351.8175603029795" />
+      <entry key="D1" value="547.1679907510468" />
+      <entry key="W1" value="597.8632220678035" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -123,8 +141,9 @@
     &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
     &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
     &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;reference.settings.ide.settings.web.browsers&quot;,
-    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;
+    &quot;settings.editor.selected.configurable&quot;: &quot;project.propVCSSupport.DirectoryMappings&quot;,
+    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;,
+    &quot;ts.external.directory.path&quot;: &quot;C:\\Program Files\\JetBrains\\WebStorm 2026.2.2\\plugins\\javascript-plugin\\jsLanguageServicesImpl\\external&quot;
   }
 }</component>
   <component name="RunManager" selected="JavaScript Debug.testing.html">
@@ -171,6 +190,8 @@
       <workItem from="1793940348498" duration="328000" />
       <workItem from="1794277998339" duration="3474000" />
       <workItem from="1794883052265" duration="2483000" />
+      <workItem from="1796081500088" duration="3806000" />
+      <workItem from="1796092152096" duration="5597000" />
     </task>
     <servers />
   </component>
@@ -188,7 +209,7 @@
                   <entry key="branch">
                     <value>
                       <list>
-                        <option value="SqlJSON" />
+                        <option value="Map-Edits" />
                       </list>
                     </value>
                   </entry>

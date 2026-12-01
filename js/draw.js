@@ -1,14 +1,19 @@
+// IMPORTS -----------------------------------------------------------------------------------
 import {map} from "./map.js"
+import {FetchBboxSoilWMS} from "./WMSQuery.js";
 
-export let drawingList = [];
-//format of [isCircle,[coords],radius,drawingID]
-//format of [coords]= [[long,lat],[longitude,latitude],...]
 
-// Group that stores all user drawings
+
+// CONSTANTS ---------------------------------------------------------------------------------
+// Feature Group to stores all user drawings
 const drawnItems = new L.FeatureGroup();
 
-//Adding a layer for the drawn items
+// Adding a layer for the drawn items
 map.addLayer(drawnItems);
+
+
+
+// CONTROLS ----------------------------------------------------------------------------------
 
 // drawing controls
 const drawControl = new L.Control.Draw({
@@ -25,11 +30,16 @@ const drawControl = new L.Control.Draw({
         featureGroup: drawnItems
     }
 });
+
 //Adding the drawing controls to the map
 map.addControl(drawControl);
 
-//After a drawing is finished:
-//detects when a drawing was made
+
+
+// CREATE ------------------------------------------------------------------------------------
+
+// After a drawing is finished:
+// detects when a drawing was made
 map.on(L.Draw.Event.CREATED, function(event) {
     //using id to know which to modify (linking it to drawingList)
     const id = drawingList.length;
@@ -67,13 +77,15 @@ map.on(L.Draw.Event.CREATED, function(event) {
     drawingList.push(drawing);
     layer.drawingID = id;
 
-    //display
+    // display
     layer.bindTooltip("ID: "+id,{permanent:true, direction:"center"});
 
-
-
-    console.log(drawingList);
+    console.log("DRAWING LIST: ", drawingList);
 });
+
+
+
+// EDIT --------------------------------------------------------------------------------------
 
 //After a drawing has been edited:
 //detects when user modifies a drawing
@@ -89,6 +101,10 @@ map.on(L.Draw.Event.EDITED, function(event) {
     });
     console.log(drawingList);
 });
+
+
+
+// DELETE ------------------------------------------------------------------------------------
 
 //After a drawing has been deleted:
 //detects when user deletes a drawing
@@ -112,3 +128,98 @@ map.on(L.Draw.Event.DELETED, function(event) {
     console.log(drawingList);
 });
 
+
+
+// CREATES UNIT POLYGONS FOR MAP -------------------------------------------------------------
+
+export async function MakeSoilMapUnits() {
+
+    const firstDrawing = drawingList[0];
+
+    let userArea;
+
+    // Circle
+    if (firstDrawing.radius != null) {
+
+        userArea = turf.circle(
+            firstDrawing.coordinates,
+            firstDrawing.radius,
+            {
+                steps: 64,
+                units: "meters"
+            }
+        );
+    }
+
+    console.log("DRAWING AREA: ", userArea);
+    const bbox = turf.bbox(userArea);
+
+
+    const soilData = await FetchBboxSoilWMS(bbox);
+
+    // Stylization of Map Unit region selection
+    console.log("BBOX BOUNDARIES: ", bbox);
+    const soilLayer = L.geoJSON(soilData, {
+        style: {
+            color: "red",
+            weight: 2,
+            fillColor: "orange",
+            fillOpacity: 0.4
+        },
+
+        // Display Mukey, Symbol, and Acres Area on Map selection (click)
+        onEachFeature: (feature, layer) => {
+            layer.bindPopup(`
+            <b>MUKEY:</b> ${feature.properties.mukey}<br>
+            <b>Symbol:</b> ${feature.properties.musym}<br>
+            <b>Area:</b> ${feature.properties.muareaacres} acres
+        `);
+        }
+    });
+
+    soilLayer.addTo(map);
+
+    const mapUnitInfo = soilData.features.map(feature => ({
+        mukey: feature.properties.mukey,
+        musym: feature.properties.musym,
+        areasymbol: feature.properties.areasymbol,
+        nationalmusym: feature.properties.nationalmusym,
+        mupolygonkey: feature.properties.mupolygonkey,
+        muareaacres: feature.properties.muareaacres
+    }));
+
+    console.log("EACH MARKED UNIT INFORMATION: ", mapUnitInfo);
+    const mukeys = [
+        ...new Set(soilData.features.map(
+            feature => feature.properties.mukey
+        ))
+    ];
+
+    const query = `
+        SELECT mukey, musym, muname
+        FROM mapunit
+        WHERE mukey IN (${mukeys.join(",")})
+    `;
+
+    // Send request to SDA
+    const response = await fetch(
+        "https://SDMDataAccess.sc.egov.usda.gov/Tabular/post.rest",
+        {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/x-www-form-urlencoded"
+            },
+            body: new URLSearchParams({
+                query: query,
+                format: "JSON"
+            })
+        }
+    );
+
+    const mapUnitNames = await response.json();
+
+    console.log("MAP UNIT NAMES: ", mapUnitNames);
+}
+
+// EXPORTS -----------------------------------------------------------------------------------
+export let drawingList = [];
