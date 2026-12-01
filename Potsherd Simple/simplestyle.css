@@ -47,10 +47,9 @@ Controls (top, left to right)
 }
 
 .Potsherd {
-  margin-top: auto;   /* pushes it to the bottom if the panel has a fixed height */
-  width: 100%;
+    flex: 0 0 auto;
+    margin-right: auto;   /* stays on the left */
 }
-
 /******************************************************
 Map (below, reached by scrolling)
 ******************************************************/
