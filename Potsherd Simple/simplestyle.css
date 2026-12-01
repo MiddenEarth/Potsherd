@@ -46,9 +46,9 @@ Controls (top, left to right)
     overflow-y: auto;
 }
 
-.Potsherd {
-    flex: 0 0 auto;
-    margin-right: auto;   /* stays on the left */
+#Potsherd {
+    flex: 1 1 100%;   /* takes a full row, so it wraps below the forms */
+    width: 100%;
 }
 /******************************************************
 Map (below, reached by scrolling)
