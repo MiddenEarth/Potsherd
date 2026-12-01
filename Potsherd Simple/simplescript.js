@@ -348,7 +348,9 @@ latitudeInput.addEventListener('keydown', function(event) {
         goToLocation();
     }
 });
-
+Potsherd.addEventListener('click', function() {
+    window.location.href = 'index.html';
+});
 // Press Enter in longitude input
 longitudeInput.addEventListener('keydown', function(event) {
     if (event.key === 'Enter') {
