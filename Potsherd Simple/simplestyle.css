@@ -47,9 +47,13 @@ Controls (top, left to right)
 }
 
 #Potsherd {
-    flex: 1 1 100%;   /* takes a full row, so it wraps below the forms */
-    width: 100%;
+    position: absolute;
+    top: 40%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1000;
 }
+
 /******************************************************
 Map (below, reached by scrolling)
 ******************************************************/
