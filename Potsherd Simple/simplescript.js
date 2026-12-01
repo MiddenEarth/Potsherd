@@ -348,7 +348,8 @@ latitudeInput.addEventListener('keydown', function(event) {
         goToLocation();
     }
 });
-Potsherd.addEventListener('click', function() {
+const potsherdButton = document.getElementById('Potsherd');
+potsherdButton.addEventListener('click', function () {
     window.location.href = '../index.html';
 });
 // Press Enter in longitude input
