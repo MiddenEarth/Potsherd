@@ -270,6 +270,9 @@ function importCords(){
 }
 
 
+PotsherdSimpleButton.addEventListener('click', function() {
+    window.location.href = 'PotsherdSimple.html';
+});
 
 
 // Submit button
