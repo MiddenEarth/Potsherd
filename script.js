@@ -342,7 +342,7 @@ function goToLocation() {
         .openPopup();
 }
 PotsherdSimpleButton.addEventListener('click', function() {
-    window.location.href = 'Potsherd Simple/PotsherdSimpleindex.html';
+    window.location.href = 'simpleindex.html';
 });
 
 // Submit button
