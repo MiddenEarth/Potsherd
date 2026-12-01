@@ -349,7 +349,7 @@ latitudeInput.addEventListener('keydown', function(event) {
     }
 });
 Potsherd.addEventListener('click', function() {
-    window.location.href = 'Potsherd/index.html';
+    window.location.href = '.../index.html';
 });
 // Press Enter in longitude input
 longitudeInput.addEventListener('keydown', function(event) {
