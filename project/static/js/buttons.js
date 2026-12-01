@@ -1,5 +1,8 @@
 //IMPORT -------------------------------------------------------
-import {map} from "./map.js"    //The map variable, displays all the things inside the map
+import {map} from "./map.js" //The map variable, displays all the things inside the map
+import {drawingList} from "./draw.js"
+//format of [id:number,name:String,coorIndex:[[coords]],radius:null/number]
+//format of [coords]= [[lat,long],[latitude,longitude],...]
 
 // ALL HTML CONSTANTS--------------------
 const latitudeInput = document.getElementById('latitude');
@@ -29,7 +32,8 @@ let lat = 34.2454653;
 let lng = -118.5286373;
 // Create marker
 let marker = L.marker([lat, lng]).addTo(map);
-
+//Drawing ID
+let createdID = null;
 
 latitudeInput.value = lat;       //SET for beginning
 longitudeInput.value =lng;     //SET for beginning
@@ -188,6 +192,7 @@ function goToLocation() {
 
 //Circle Maker
 function makeCircle() {
+    clearList();
     const latitude = parseFloat(latitudeInput.value);   //constant for latitude
     const longitude = parseFloat(longitudeInput.value); //constant for longitude
     const buffer = parseFloat(buffer_input.value);      //constant for the buffer
@@ -202,6 +207,8 @@ function makeCircle() {
     circle = L.circle([latitude, longitude], {radius : buffer});
     //Creates a circle with coordinate(latitude,longitude) and radius of buffer
     circle.addTo(map);  //Adds the circle object to map
+    let list = [latitude, longitude];
+    addDrawing("Circle",list,buffer);
 }
 
 //Clears Map
@@ -238,6 +245,9 @@ function makePolygon() {
     polygon = L.polygon(polygonList);   //creates a polygon with coordinates(polygonList)
     polygon.addTo(map);                 //Displays polygon object on the map
     map.fitBounds(polygon.getBounds()); //Sets the map to view the polygon object
+    let list = polygonList;
+    list.push(list[0]);
+    addDrawing("Polygon",list,null);
 }
 
 //changes HTML list to the order of the new list (after removing an item inside the list)
@@ -313,6 +323,7 @@ function isLetter(str){ //input of a single character
 //used to add markers and coordinates to theList(to create a polygon on map)
 //format:[x1,y1],[x2,y2],[x3,y3]
 function importCords(){
+    clearList();
     //whole string: [lat, long], [latitude, longitude]
     let whole = importInput.value
 
@@ -360,8 +371,44 @@ function importCords(){
         //adds to the HTML list that stores the coordinates
         addToHtmlList(cord)
     }
+    makePolygon();
 }//End of function all the imported list will appear at the HTML list
 
+function swapCoords(list){
+    let newList = [];
+    for (let i = 0; i < list.length; i++) {
+        newList.push([list[i][1],list[i][0]]);
+    }
+    return newList;
+}
+
+function addDrawing(name,list,radius){
+    let id;
+    if (createdID!=null){
+        id = createdID;
+    }
+    else {
+        id = drawingList.length;
+    }
+    let drawing = {
+        id:id,
+        name:name,
+        coordIndex:[],
+        radius:radius
+    }
+    if(name==="Circle"){
+        drawing.coordIndex = [list[1],list[0]];
+    }
+    if(name==="Polygon"){
+        const coords = swapCoords(list);
+        drawing.coordIndex = [coords];
+    }
+    drawingList[id]=drawing;
+    if (createdID==null){
+        createdID = id;
+    }
+    console.log(drawingList);
+}
 
 //FUNCTIONS ----------------------------------------------------------------------------------------------------------
 

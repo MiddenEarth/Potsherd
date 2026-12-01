@@ -64,7 +64,7 @@ map.on(L.Draw.Event.CREATED, function(event) {
         const geoJSON = layer.toGeoJSON();
         drawing.coordIndex = geoJSON.geometry.coordinates;
     }
-    if (layer instanceof L.polygon){
+    if (layer instanceof L.Polygon){
         drawing.name = "Polygon";
         const geoJSON = layer.toGeoJSON();
         drawing.coordIndex = geoJSON.geometry.coordinates;
@@ -74,6 +74,7 @@ map.on(L.Draw.Event.CREATED, function(event) {
     layer.name = drawing.name;
     //display
     layer.bindTooltip("ID: "+id,{permanent:true, direction:"center"});
+
 });
 //CREATED EVENT ---------------------------------------------------------------
 
