@@ -178,47 +178,6 @@ export async function MakeSoilMapUnits() {
     });
 
     soilLayer.addTo(map);
-
-    const mapUnitInfo = soilData.features.map(feature => ({
-        mukey: feature.properties.mukey,
-        musym: feature.properties.musym,
-        areasymbol: feature.properties.areasymbol,
-        nationalmusym: feature.properties.nationalmusym,
-        mupolygonkey: feature.properties.mupolygonkey,
-        muareaacres: feature.properties.muareaacres
-    }));
-
-    console.log("EACH MARKED UNIT INFORMATION: ", mapUnitInfo);
-    const mukeys = [
-        ...new Set(soilData.features.map(
-            feature => feature.properties.mukey
-        ))
-    ];
-
-    const query = `
-        SELECT mukey, musym, muname
-        FROM mapunit
-        WHERE mukey IN (${mukeys.join(",")})
-    `;
-
-    // Send request to SDA
-    const response = await fetch(
-        "https://SDMDataAccess.sc.egov.usda.gov/Tabular/post.rest",
-        {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/x-www-form-urlencoded"
-            },
-            body: new URLSearchParams({
-                query: query,
-                format: "JSON"
-            })
-        }
-    );
-
-    const mapUnitNames = await response.json();
-
-    console.log("MAP UNIT NAMES: ", mapUnitNames);
 }
 
 // EXPORTS -----------------------------------------------------------------------------------
