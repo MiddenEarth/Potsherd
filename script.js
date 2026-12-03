@@ -20,6 +20,7 @@ const latitudeInput = document.getElementById('latitude');
 const longitudeInput = document.getElementById('longitude');
 const submitButton = document.getElementById('submit-button');
 const convertButton = document.getElementById('convert-button');
+const PotsherdSimpleButton = document.getElementById('PotsherdSimpleButton');
 
 const output_easting = document.getElementById('easting');
 const output_northing = document.getElementById('northing');
@@ -269,10 +270,11 @@ function importCords(){
     map.fitBounds(polygon.getBounds());
 }
 
-const PotsherdSimpleButton = document.getElementById('PotsherdSimpleButton');
+
 PotsherdSimpleButton.addEventListener('click', function() {
     window.location.href = 'Potsherd Simple/simpleindex.html';
 });
+
 
 // Submit button
 submitButton.addEventListener('click', goToLocation);
@@ -340,8 +342,6 @@ function goToLocation() {
         )
         .openPopup();
 }
-
-
 // Submit button
 submitButton.addEventListener('click', goToLocation);
 
