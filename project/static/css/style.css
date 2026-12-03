@@ -1,0 +1,451 @@
+/* Color pallete
+--dark-red: #390C06;
+--red: #8F1B15;
+--peach: #F3A770;
+--brown: #4F2B1B;
+--dark-brown: #1A130D;
+--gold: #C99A2E;
+--dark-gold: #A87518;
+--brown: #745A3A;
+--light-brown: #89714D;
+--tan: #A59174;
+--dark-brown: #4A3821;
+--very-dark-brown: #281D0D;
+--black: #000000;
+--dark-gray: #212121;
+--gray: #2D2B28;
+--charcoal: #262422;
+--cream: #D6C39B;
+--white: #FFFFFF;
+  */
+
+/**********************************************************************************
+Root / Body / Global Styles
+***********************************************************************************/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --book-w: min(800px, 50vw, 80vh);
+    --book-h: calc(var(--book-w) * 9 / 8);
+}
+
+body {
+    min-height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Poppins', sans-serif;
+    background-color: #2D2B28;
+}
+/**********************************************************************************
+Animate background 
+***********************************************************************************/
+
+/* ---------- Background slideshow ---------- */
+.backgrounds {
+    position: fixed;
+    inset: 0;
+    z-index: -1;            /* behind the nav, book and buttons */
+}
+.backgrounds img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.9s ease-in-out;
+}
+.backgrounds img.active {
+    opacity: 1;
+}
+    /*animation: slide 36s infinite;              /* 12 images x 3 s */
+    /*animation-delay: calc(var(--i) * 3s);       /* each image starts 3 s after the one before */
+/*}
+@keyframes slide {
+    0%     { opacity: 0; }
+    2.5%   { opacity: 1; }    /* fade in (~0.9 s) */
+    /*8.33%  { opacity: 1; }    /* hold until the next image starts */
+    /*10.83% { opacity: 0; }    /* fade out while the next one fades in */
+    /*100%   { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .backgrounds img { animation: none; }
+    .backgrounds img:first-child { opacity: 1; }
+}*/
+
+h2 {
+    font-size: clamp(24px, 4vw, 48px);
+    color: #A87518;
+    text-align: center;
+    position: relative;
+    padding: 20px;
+}
+h3{
+    font-size: clamp(12px, 2vw, 24px);
+    color: #A87518;
+    text-align: center;
+    position: relative;
+    padding: 20px;
+}
+
+/**********************************************************************************
+Book
+***********************************************************************************/
+.book {
+    position: relative;
+    width: var(--book-w);
+    height: var(--book-h);
+    perspective: calc(var(--book-w) * 2.5);
+    transition: transform 0.8s ease-in-out;
+}
+
+.book.open,
+.book.end {
+    transform: translateX(50%);
+}
+
+/**********************************************************************************
+Front and Back
+***********************************************************************************/
+.front,
+.back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    backface-visibility: hidden;
+}
+
+/*flipping*/
+.front {
+    transform: rotateY(0deg);
+}
+
+.back {
+    transform: rotateY(180deg);
+}
+
+.front-content,
+.back-content {
+align-items: center;
+width: 100%;
+height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start; /* top instead of center */
+  align-items: center;         /* keeps it horizontally centered */
+  height: 100%;
+  padding-top: 30px;           /* breathing room from the top edge */
+}
+
+/**********************************************************************************
+Pages
+***********************************************************************************/
+.page {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    transform-origin: left center;
+    transform-style: preserve-3d;
+    transition: transform 0.8s ease-in-out;
+
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    border: 1px solid #ddd;
+}
+
+/* Flipping */
+.page.flipped {
+    transform: rotateY(-180deg);
+}
+
+/* Page stacking */
+#p1 {
+    z-index: 4;
+    background: url('images/cover.jpg');
+    background-size: cover;
+
+}
+
+#p2 {
+    z-index: 3;
+    background: url('images/pages.jpg');
+    background-size: cover;
+}
+
+#p3 {
+    z-index: 2;
+    background: url('images/pages.jpg');
+    background-size: cover;
+}
+
+#p4 {
+    z-index: 1;
+    background: url('images/cover.jpg');
+    background-size: cover;
+
+}
+
+#p1 .back-content {
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+    gap: 12px;
+    padding: 16px;
+    overflow-y: auto;
+}
+/******************************************************
+Login and Register Form
+******************************************************/
+/******************************************************
+Login and Register Form (scales with the book)
+******************************************************/
+.login {
+  /* 1em = 16px when the book is at its max width (800px); shrinks with the book.
+     The 11px floor keeps text legible on very small screens. */
+  font-size: max(11px, calc(var(--book-w) * 0.02));
+
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+  width: 60%;
+  max-width: none;
+  height: auto;
+  max-height: 100%;
+  margin: 8% auto;
+  padding: 2em;
+  background: #331800;
+  border: 1px solid #212121;
+  border-radius: 1.5em;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+  font-family: system-ui, sans-serif;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+.login.hidden {
+  opacity: 0;
+  visibility: hidden;
+  display: flex;
+}
+
+.login h2 {
+  font-size: 1.75em;   /* overrides the global viewport-based h2 */
+  margin: 0 0 0.5em;
+  padding: 0;
+  text-align: center;
+}
+
+.login label {
+  font-size: 0.875em;  /* 14px at full size */
+  font-weight: 600;
+  color: #C99A2E;
+}
+
+.login input {
+  padding: 0.65em 0.75em;
+  margin-bottom: 0.5em;
+  font-size: 1em;
+  border: 1px solid #ccd0d6;
+  border-radius: 0.5em;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.login input:focus {
+  border-color: #C99A2E;
+  box-shadow: 0 0 0 0.2em rgba(79, 124, 255, 0.2);
+}
+
+.login button {
+  margin-top: 0.5em;
+  padding: 0.7em;
+  font-size: 1em;      /* overrides the global viewport-based button size */
+  font-weight: 600;
+  color: #fff;
+  background: #8F1B15;
+  border: none;
+  border-radius: 0.5em;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.register button {
+  margin-top: 0.5em;
+  padding: 0.7em;
+  font-size: 1em;
+  font-weight: 600;
+  color: #fff;
+  background: #3a63e0;
+  border: none;
+  border-radius: 0.5em;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.login button:hover,
+.register button:hover {
+  background: #3a63e0;
+}
+
+/******************************************************
+Coordinate Input Form 
+******************************************************/
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    margin: 0;
+    padding: 16px;
+    background-color: #F3A770;
+    border: 1px solid #8F1B15;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+/******************************************************
+Coordinate Input Form 
+******************************************************/
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    margin: 0;
+    padding: 16px;
+    background-color: #F3A770;
+    border: 1px solid #8F1B15;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+/******************************************************
+Map
+******************************************************/
+#map {
+    width: 100%;
+    height: 100%;
+}
+
+.map-container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 20px;
+    width: 100%;
+    margin: 20px auto;
+}
+
+.coordinate-inputs {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.coordinate-field {
+    width: 100%;
+}
+
+/******************************************************
+Buttons 
+******************************************************/
+
+#Prev-btn,
+#Next-btn,
+#Button-1,
+#Button-2,
+#Button-3,
+#Button-4 {
+    position: fixed;
+    z-index: 100;
+}
+
+/* All buttons share the look */
+button {
+    padding: clamp(6px, 1.2vh, 12px) clamp(10px, 1.6vw, 20px);
+    border: none;
+    border-radius: 5px;
+    background-color: #8F1B15;
+    color: white;
+    font-size: clamp(12px, 1.6vh, 16px);
+    cursor: pointer;
+}
+
+.navigation-button {
+    display: inline-block;
+    padding: clamp(6px, 1.2vh, 12px) clamp(10px, 1.6vw, 20px);
+    border-radius: 5px;
+    background-color: #8F1B15;
+    color: white;
+    font-size: clamp(12px, 1.6vh, 16px);
+    text-decoration: none;
+}
+
+.navigation-button:hover {
+    background-color: #555;
+}
+
+button:hover {
+    background-color: #555;
+}
+
+button:disabled {
+    background-color: #aaa;
+    cursor: not-allowed;
+}
+
+/* Buttons inside forms stay in normal flow */
+form button {
+    position: static;
+    align-self: flex-start;
+}
+
+#Prev-btn {
+    left: 10px;
+    bottom: 5vh;
+}
+
+#Next-btn {
+    right: 10px;
+    bottom: 5vh;
+}
+
+#Button-1 {
+    right: 10px;
+    top: calc(10px + 0 * 6vh);
+}
+
+#Button-2 {
+    right: 10px;
+    top: calc(10px + 1 * 6vh);
+}
+
+#Button-3 {
+    right: 10px;
+    top: calc(10px + 2 * 6vh);
+}
+
+#Button-4 {
+    right: 10px;
+    top: calc(10px + 3 * 6vh);
+}
+
+/* May be removed later, related to buttons on the front page... */
+.login button { align-self: stretch; }
+.login .flash { margin: 0; text-align: center; font-size: 0.875em; color: #F3A770; }
+.login .forgot { text-align: center; font-size: 0.875em; color: #C99A2E; }
+/*troubleshooting line below...*/
+#p2 .front-content { padding: 0; }
