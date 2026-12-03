@@ -274,7 +274,6 @@ PotsherdSimpleButton.addEventListener('click', function() {
     window.location.href = 'Potsherd Simple/simpleindex.html';
 });
 
-
 // Submit button
 submitButton.addEventListener('click', goToLocation);
 
