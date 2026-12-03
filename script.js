@@ -269,7 +269,7 @@ function importCords(){
     map.fitBounds(polygon.getBounds());
 }
 
-
+const PotsherdSimpleButton = document.getElementById('PotsherdSimpleButton');
 PotsherdSimpleButton.addEventListener('click', function() {
     window.location.href = 'Potsherd Simple/simpleindex.html';
 });
