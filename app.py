@@ -27,6 +27,11 @@ def contact():
 @app.route('/topo.html', methods=['GET'])
 def topo():
     return render_template('topo.html')
+
+@app.route('/simple')
+def simple_index():
+    return render_template('simpleindex.html')
+
 #TEST TO BYPASS CORS POLICY RESTRICTION
 # USGS's own TopoView /query endpoint returns 404, so we use Esri's public index of the
 # same USGS historical topo maps instead. It has one layer per map scale.
