@@ -63,10 +63,11 @@
                         <input type="password" id="password" name="password" autocomplete="current-password" required>
                     
                         <button id="loginbutton" type="submit">Log in</button>
-                        <button id="registerbutton" type="button" onclick="location.href='{{ url_for('register') }}'">Register</button>
+                        <button id="registerbutton" type="button" onclick="window.location.href='{{ url_for('register') }}';">Register</button>
                         <a class="forgot" href="{{ url_for('forgot_password') }}">Forgot your password?</a>
                     </form>
                     {% endif %}
+                    <a class="navigation-button" href="{{ url_for('simple_index') }}">Potsherd Simple</a>
                 </div>
             </div>
             <div class="back">
@@ -95,22 +96,22 @@
                     <form id="circle-form" novalidate>
                         <label for="buffer">Enter Buffer for circle in meters</label>
                         <input type="text" id="buffer" name="buffer" required minlength="4" maxlength="8" size="10" placeholder="Buffer in meters"/>
-                        <button class="submit-button" id="circle-button" type="button">Make circle</button>
+                        <button class="submit-button" id="circle-button" type="button">Make Circle</button>
                     </form>
 
                     <form id="polygon-form" novalidate>
 
                         <div class="button-row">
-                            <button class="submit-button" id="add-list" type="button">Add coords</button>
-                            <button class="submit-button" id="make-list" type="button">Make polygon</button>
-                            <button class="submit-button" id="clear-list" type="button">Clear</button>
+                            <button class="submit-button" id="add-list" type="button">Add Coordinates</button>
+                            <button class="submit-button" id="make-list" type="button">Make Polygon</button>
+                            <button class="submit-button" id="clear-list" type="button">Clear List</button>
                         </div>
 
                         <ul id="theList"></ul>
 
-                        <button class="copy-list" id="copy-list" type="button">Copy list to clipboard</button>
+                        <button class="copy-list" id="copy-list" type="button">Copy List to Clipboard</button>
                         <input type="text" id="import-input" placeholder="Paste a list: [[lat, lng], [lat, lng]]">
-                        <button class="import-list" id="import-list" type="button">Import list</button>
+                        <button class="import-list" id="import-list" type="button">Import List</button>
                         <button type="button" id="getSoilData">Get Soil Data</button>
                     </form>
 
@@ -160,8 +161,8 @@
     </div>
 
     <button id="Button-1">Coordinate Maps</button>
-    <button id="Button-2">Dirt and Soil Stuff</button>
-    <button id="Button-3">Vegetable Stuff</button>
+    <button id="Button-2">Dirt and Soil Data</button>
+    <button id="Button-3">Vegetable Studies</button>
     <button id="Button-4">About/Contact</button>
     <button id="Next-btn">Next</button>
 
@@ -169,7 +170,6 @@
     <button onclick="window.location.href = 'topo.html'">
         Open TopoView Map
     </button>
-    
     <!---------------------------->
     <script>const isLoggedIn = document.body.dataset.loggedIn === 'true';</script>
     <!--<script src="{{ url_for('static', filename='js/script_luis.js') }}" defer></script>-->
