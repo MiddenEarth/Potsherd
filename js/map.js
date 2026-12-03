@@ -5,33 +5,11 @@ let zoomLevel = 13;
 
 // 1. Initialize the Map & Map Selection Button
 const map = L.map('map').setView([lat, lng], zoomLevel);
-const mapSelect = document.getElementById("Maps");
-
-
 
 // Initial Map Layer: OSM
 loadGoogleEarth();
 
-
-
-mapSelect.addEventListener("change", function(event) {
-
-    // Get the value attribute of the chosen <option>
-    const selectedMap = event.target.value;
-
-    // Logic based on the selection
-    if (selectedMap === "googleEarth") {
-        RemoveAllLayers();
-        loadGoogleEarth();
-    } else if (selectedMap === "USDATopological") {
-        RemoveAllLayers();
-        loadUsdaTopo();
-    }
-});
-
-
-
-function loadGoogleEarth() {
+export function loadGoogleEarth() {
     // Add OpenStreetMap tiles
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
         attribution: '&copy; OpenStreetMap contributors'
@@ -40,7 +18,7 @@ function loadGoogleEarth() {
 
 
 
-function loadUsdaTopo() {
+export function loadUsdaTopo() {
     // Add USGS topographic WMS layer
     const usgsTopo = L.tileLayer.wms(
         "https://basemap.nationalmap.gov/arcgis/services/USGSTopo/MapServer/WMSServer",
@@ -55,7 +33,7 @@ function loadUsdaTopo() {
 
 
 
-function RemoveAllLayers() {
+export function RemoveAllLayers() {
     map.eachLayer(function (layer) {
         if (layer instanceof L.TileLayer) {
             map.removeLayer(layer);

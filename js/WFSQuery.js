@@ -7,8 +7,10 @@ export async function FetchSoilWFS(mukey) {
         SELECT
             c.mukey,
             c.cokey,
+            t.recdate,
             c.compname,
             c.comppct_r,
+            h.hzname,
             h.hzdept_r,
             h.hzdepb_r,
             h.om_r,
@@ -18,8 +20,10 @@ export async function FetchSoilWFS(mukey) {
             h.claytotal_r,
             h.siltfine_r
         FROM component AS c
-        JOIN chorizon AS h
-            ON c.cokey = h.cokey
+                 JOIN chorizon AS h
+                      ON c.cokey = h.cokey
+                 LEFT JOIN chtext AS t
+                           ON h.chkey = t.chkey
         WHERE c.mukey = ${Number(mukey)}
         ORDER BY c.comppct_r DESC, h.hzdept_r;
     `;

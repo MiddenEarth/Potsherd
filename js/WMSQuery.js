@@ -2,6 +2,11 @@
 
 
 // FETCH SOIL WMS VIA MUKEY -----------------------------------------------------------------------------------------
+import {MakeSoilMapUnits} from "./draw.js";
+import {FetchSoilWFS} from "./WFSQuery.js";
+import {dataSelected} from "./buttons.js";
+import {map} from "./map.js";
+
 export async function FetchMukeySoilWMS(mukeys) {
 
     // Remove duplicate MUKEYs
@@ -79,7 +84,7 @@ export async function FetchBboxSoilWMS(bbox) {
         const response = await fetch(url);
 
         if (!response.ok) {
-            throw new Error(`HTTP error: ${response.status}`);
+            throw new Error(`FAILED TO FETCH URL: ${response.status}`);
         }
 
         const data = await response.json();
@@ -95,6 +100,59 @@ export async function FetchBboxSoilWMS(bbox) {
     }
 }
 
+
+// RETRIEVE ECOREGION DATA ------------------------------------------------------------------------------------------
+
+export function DisplayEcoregions() {
+    fetch('./GeoJSON/North_America_Terrestrial_Ecoregions_Level_3.geojson')
+        .then((response) => {
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+            return response.json();
+        })
+        .then((data) => {
+            console.log(data);
+
+            new L.GeoJSON(data, {
+                style: function (feature) {
+                    return {color: feature.properties.color};
+                }
+            }).bindPopup(function (layer) {
+                return layer.feature.properties.description;
+            }).addTo(map);
+
+
+            // L.geoJSON(data).addTo(map);
+        })
+        .catch((error) => {
+            console.error('Failed to load GeoJSON:', error);
+        });
+}
+
+// RETRIEVE SDA SOIL DATA -------------------------------------------------------------------------------------------
+
+export async function GetSDASoilData() {
+    if (dataSelected.value === "sdaData") {
+        // Need Try-Catch in case getSoilData fails, QuerySoilByMukey() still works.
+        try {
+
+            // Gets Soil Data
+            await MakeSoilMapUnits();
+
+            // Queries Soil Text Data
+            for (const mukey of mukeys) {
+                const q = await FetchSoilWFS(mukey);
+                console.log('QUERY: ', q);
+            }
+
+        } catch (error) { console.log("Soil-data operation failed:", error); }
+    }
+
+    if (dataSelected.value === "ecoRegions") {
+
+    }
+}
 
 
 // EXTRACT MUKEY ----------------------------------------------------------------------------------------------------

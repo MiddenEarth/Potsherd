@@ -74,8 +74,8 @@
             
 <!--        Data Pull Selection     -->
             <select name="Data Selection" id="dataSelection">
-                <option value="ecoRegions">RESOLVE Ecoregions</option>
                 <option value="sdaData">SDA Soil Data</option>
+                <option value="ecoRegions">RESOLVE Ecoregions</option>
             </select>
             
         </form>
@@ -86,7 +86,16 @@
             <ul id="theList"></ul>
             <input type="text" id="import-input">
             <button type="button" id="getSoilData">Get Soil Data</button>
+            <button type="button" id="getEcoregions">Get Ecoregions</button>
         </form>
+
+<!--        Data Output -->
+        <div id ='data-output'>
+            
+
+        </div>
+
+
     </div>
     <div id="map"></div>
 
