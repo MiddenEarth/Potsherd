@@ -221,18 +221,16 @@ Login and Register Form
 Login and Register Form (scales with the book)
 ******************************************************/
 .login {
-  /* 1em = 16px when the book is at its max width (800px); shrinks with the book.
-     The 11px floor keeps text legible on very small screens. */
-  font-size: max(11px, calc(var(--book-w) * 0.02));
+  font-size: max(11px, calc(var(--book-w) * 0.025));  /* slightly larger text to match the bigger box */
 
   display: flex;
   flex-direction: column;
   gap: 0.5em;
-  width: 60%;
+  width: 60%;               /* was 60% */
   max-width: none;
-  height: auto;
-  max-height: 100%;
-  margin: 8% auto;
+  height: 70%;              /* was auto; fills most of the page */
+  max-height: none;         /* was 120% */
+  margin: 5% auto;          /* was 8% auto */
   padding: 2em;
   background: #331800;
   border: 1px solid #212121;
@@ -242,8 +240,9 @@ Login and Register Form (scales with the book)
   opacity: 1;
   visibility: visible;
   transition: opacity 0.5s ease, visibility 0.5s ease;
+  z-index: 1000;
+  justify-content: center;  /* keeps the form fields vertically centered in the taller box */
 }
-
 .login.hidden {
   opacity: 0;
   visibility: hidden;
@@ -461,4 +460,14 @@ form button {
 #Button-4 {
     right: 10px;
     top: calc(10px + 3 * 6vh);
+}
+
+#logo {
+    position: fixed;
+    top: auto;
+    left: auto;
+    width: auto;
+    height: auto;
+    z-index: 100;
+
 }
