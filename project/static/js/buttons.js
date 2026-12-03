@@ -1,6 +1,7 @@
 //IMPORT -------------------------------------------------------
 import {map} from "./map.js" //The map variable, displays all the things inside the map
 import {drawingList} from "./draw.js"
+import {existingOverlay} from "./map.js"
 //format of [id:number,name:String,coorIndex:[[coords]],radius:null/number]
 //format of [coords]= [[lat,long],[latitude,longitude],...]
 
@@ -31,7 +32,7 @@ const importInput = document.getElementById('import-input');
 let lat = 34.2454653;
 let lng = -118.5286373;
 // Create marker
-let marker = L.marker([lat, lng]).addTo(map);
+let marker = L.marker([lat, lng]).addTo(existingOverlay);
 //Drawing ID
 
 latitudeInput.value = lat;       //SET for beginning
@@ -83,7 +84,7 @@ function addToPolygonList(cord){
 function addToMarkerList(cord){
     //cord[0] is latitude, cord[1] is longitude
     let marker = L.marker([cord[0],cord[1]]);   //Sets marker with the given latitude and longitude
-    marker.addTo(map);  //Adds created marker to the map
+    marker.addTo(existingOverlay);  //Adds created marker to the map
     //number is how many markers are inside the list of markerList
     let number = (markerList.length+1).toString();  //Creates a string of the length of markerList
     marker.bindPopup('['+cord[0]+','+cord[1]+']'+number).openPopup();   //Displays on the map e.g:[lat,lon] 1
@@ -201,11 +202,11 @@ function makeCircle() {
         return;                         //True=not in correct format so returns
     }
     if (circle!=null)   //If circle exists already
-        circle.removeFrom(map); //removes circle object from map
+        circle.removeFrom(existingOverlay); //removes circle object from map
 
     circle = L.circle([latitude, longitude], {radius : buffer});
     //Creates a circle with coordinate(latitude,longitude) and radius of buffer
-    circle.addTo(map);  //Adds the circle object to map
+    circle.addTo(existingOverlay);  //Adds the circle object to map
     let list = [latitude, longitude];
     addDrawing("Circle",list,buffer);
 }
@@ -213,17 +214,17 @@ function makeCircle() {
 //Clears Map
 function clearList() {
     if (polygon!=null) {            //If polygon  exists
-        polygon.removeFrom(map);    //Remove polygon object from the map
+        polygon.removeFrom(existingOverlay);    //Remove polygon object from the map
         polygon = null;             //Set polygon object to null(non-existent)
     }
     if (circle!=null){              //If circle exists
-        circle.removeFrom(map);     //Remove circle object from the map
+        circle.removeFrom(existingOverlay);     //Remove circle object from the map
         circle = null;              //Set circle object to null(non-existent)
     }
 
     polygonList = [];               //Sets polygonList to starting value [](nothing in the list)
     for (let i = 0; i < markerList.length; i++) {   //For every item inside markerList
-        markerList[i].removeFrom(map);  //Removes that object from the map
+        markerList[i].removeFrom(existingOverlay);  //Removes that object from the map
     }
     markerList = [];        //Sets markerList to starting value [](nothing in the list)
     //Removing the whole list inside the HTML
@@ -239,10 +240,10 @@ function clearList() {
 //makes polygon with polygonList, sets polygon
 function makePolygon() {
     if(polygon!=null){                  //If polygon already exists
-        polygon.removeFrom(map);        //we remove it from the map to add a new one
+        polygon.removeFrom(existingOverlay);        //we remove it from the map to add a new one
     }
     polygon = L.polygon(polygonList);   //creates a polygon with coordinates(polygonList)
-    polygon.addTo(map);                 //Displays polygon object on the map
+    polygon.addTo(existingOverlay);                 //Displays polygon object on the map
     map.fitBounds(polygon.getBounds()); //Sets the map to view the polygon object
     let list = polygonList;
     list.push(list[0]);
@@ -259,7 +260,7 @@ function formatList(number){
         ul.childNodes[i].lastChild.value = (i+1).toString();    //also change the value to the correct one
     }
     //number is the one deleted from theList
-    markerList[number].removeFrom(map); //removes it from the map
+    markerList[number].removeFrom(existingOverlay); //removes it from the map
     for (let i = number; i < markerList.length; i++) {//for each marker in the markerList starting at number
         markerList[i].bindPopup(i.toString());  //changes the popup to the correct one
     }

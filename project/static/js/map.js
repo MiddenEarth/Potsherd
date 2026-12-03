@@ -8,12 +8,19 @@ let zoomLevel = 13;
 const map = L.map('map').setView([lat, lng], zoomLevel);
 
 // Add OpenStreetMap tiles
-L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+const OpenStreetMap = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     attribution: '&copy; OpenStreetMap contributors'
 }).addTo(map);
 
-/* WHOLE USDA SOIL MAP
-L.tileLayer.wms(
+
+const satellite = L.tileLayer(
+    'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+    {
+        attribution: 'Tiles &copy; Esri &mdash; Source: Esri, Maxar, Earthstar Geographics, and the GIS User Community',
+        maxZoom: 19
+    }
+);
+const Soil = L.tileLayer.wms(
     "https://sdmdataaccess.sc.egov.usda.gov/Spatial2/service.ows",
     {
         layers: "MapunitPoly",
@@ -23,8 +30,20 @@ L.tileLayer.wms(
         version: "1.3.0",
         attribution: "USDA NRCS Soil Data Access"
     }
-).addTo(map);
-*/
+);
+export const existingOverlay = L.layerGroup();
+
+const baseLayers = {
+    "OpenStreetMap": OpenStreetMap,
+    "satellite": satellite
+};
+
+const overlays = {
+    "Soil": Soil,
+    "DrawnItems":existingOverlay
+};
+
+L.control.layers(baseLayers, overlays).addTo(map);
 
 //Exporting files
 window.map = map;  //book.js can use map too with this

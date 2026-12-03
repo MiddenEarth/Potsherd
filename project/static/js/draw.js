@@ -1,6 +1,6 @@
 //IMPORT -------------------------------------------------------
 import {map} from "./map.js"    //The map variable, displays all the things inside the map
-
+import {existingOverlay} from "./map.js"
 //EXPORT ------------------------------------------------------
 export let drawingList = [];
 //format of [id:number,name:String,coorIndex:[[coords]],radius:null/number]
@@ -17,7 +17,7 @@ drawingList.push(exampleDrawing);
 // Group that stores all user drawings
 const drawnItems = new L.FeatureGroup();
 //Adding a layer for the drawn items
-map.addLayer(drawnItems);   //In this layer we will see all the drawnItems
+existingOverlay.addLayer(drawnItems);   //In this layer we will see all the drawnItems
 
 // drawing controls
 const drawControl = new L.Control.Draw({    //Used for the draw ui inside the map
