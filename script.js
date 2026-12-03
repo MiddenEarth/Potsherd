@@ -341,9 +341,7 @@ function goToLocation() {
         )
         .openPopup();
 }
-PotsherdSimpleButton.addEventListener('click', function() {
-    window.location.href = '../simpleindex.html';
-});
+
 
 // Submit button
 submitButton.addEventListener('click', goToLocation);
