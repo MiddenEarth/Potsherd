@@ -33,7 +33,6 @@ let lng = -118.5286373;
 // Create marker
 let marker = L.marker([lat, lng]).addTo(map);
 //Drawing ID
-let createdID = null;
 
 latitudeInput.value = lat;       //SET for beginning
 longitudeInput.value =lng;     //SET for beginning
@@ -383,13 +382,7 @@ function swapCoords(list){
 }
 
 function addDrawing(name,list,radius){
-    let id;
-    if (createdID!=null){
-        id = createdID;
-    }
-    else {
-        id = drawingList.length;
-    }
+    const id=0;
     let drawing = {
         id:id,
         name:name,
@@ -403,10 +396,8 @@ function addDrawing(name,list,radius){
         const coords = swapCoords(list);
         drawing.coordIndex = [coords];
     }
+    //drawing is at one point of the list (createdID)
     drawingList[id]=drawing;
-    if (createdID==null){
-        createdID = id;
-    }
     console.log(drawingList);
 }
 

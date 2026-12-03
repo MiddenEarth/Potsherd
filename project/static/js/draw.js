@@ -5,7 +5,13 @@ import {map} from "./map.js"    //The map variable, displays all the things insi
 export let drawingList = [];
 //format of [id:number,name:String,coorIndex:[[coords]],radius:null/number]
 //format of [coords]= [[lat,long],[latitude,longitude],...]
-
+let exampleDrawing = {
+    id:0,
+    name:"Circle",
+    coordIndex:[-118.52,34.24],
+    radius:500
+}
+drawingList.push(exampleDrawing);
 
 //VALUES AND CONSTANTS-------------------------
 // Group that stores all user drawings
@@ -118,6 +124,7 @@ map.on(L.Draw.Event.DELETED, function(event) {
             }
         })
     })
+    console.log(drawingList);
 });
 //DELETED EVENT ---------------------------------------------------------------
 
