@@ -29,7 +29,7 @@
     {% for name in ['caveofaltamira.webp', 'chichenitza.webp', 'colosseum.webp', 'greatpyramids.webp',
                     'greatwallofchina.webp', 'machupicu.webp', 'mohenjo-daro.webp', 'petra.webp',
                     'pompeii.webp', 'stonehedge.webp', 'tombofsqinshihuangdi.webp', 'valleyofkinds.avif'] %}
-    <img src="{{ url_for('static', filename='slideshow/' ~ name) }}" alt=""{% if loop.first %} class="active"{% endif %}>
+    <img src="{{ url_for('static', filename='slideshow/' ~ name) }}" alt="" {% if loop.first %} class="active" {% endif %}>
     <!--<img src="{{ url_for('static', filename='slideshow/' ~ name) }}" style="--i: {{ loop.index0 }}" alt="">-->
     {% endfor %}
 </div>
@@ -88,9 +88,15 @@
                             {% endif %}
                         </div>
 
-                        <output name="zone" for="zone" id="zone"></output>
-                        <output name="easting" for="easting" id="easting"></output>
-                        <output name="northing" for="northing" id="northing"></output>
+                        <div id="utm-result" class="utm-result" hidden>
+                            <h4>UTM coordinates</h4>
+                            <dl>
+                                <div><dt>Zone</dt><dd><output id="zone"></output></dd></div>
+                                <div><dt>Easting</dt><dd><output id="easting"></output><span class="unit">m E</span></dd></div>
+                                <div><dt>Northing</dt><dd><output id="northing"></output><span class="unit">m N</span></dd></div>
+                            </dl>
+                            <p id="utm-note" class="utm-note"></p>
+                        </div>
                     </form>
 
                     <form id="circle-form" novalidate>

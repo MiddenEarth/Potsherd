@@ -114,7 +114,8 @@ function addToHtmlList(cord){
     })//At the end of this function the list will show everything but the removed item
     li.appendChild(button); //This links the button to the item instead of the list
 }
-
+const utmResult = document.getElementById('utm-result');
+const utmNote   = document.getElementById('utm-note');
 //Function that converts latitude and longitude format into UTM coordinates.
 //output of:easting, northing, number and zone
 function convert(){
@@ -161,9 +162,12 @@ function convert(){
     let northing = k0*(Meridional_arc+N*Math.tan(latitude)*(((A*A)/2.0)+(((5.0-T+(9.0*C)+(4.0*C*C))*A*A*A*A)/24.0)+(((61.0-(58.0*T)+(T*T)+(600.0*C)-(330.0*e_primed_squared))*A*A*A*A*A*A)/720.0)));
     if (south_hemisphere)
         northing = northing+10000000;
-    output_easting.value = easting;
+    const metres = { minimumFractionDigits: 2, maximumFractionDigits: 2 };
+    output_zone.value     = z + zone_letter;
+    output_easting.value  = easting;
     output_northing.value = northing;
-    output_zone.value = z+zone_letter;
+    utmNote.textContent   = "WGS84 \u00b7 " + (south_hemisphere ? "Southern" : "Northern") + " hemisphere";
+    utmResult.hidden = false;
 }
 
 // Function to move the map
