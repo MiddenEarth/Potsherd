@@ -24,24 +24,29 @@
 <body data-logged-in="{{ 'true' if current_user.is_authenticated else 'false' }}">
    <div id ="controls">
     <form id="coordinate-form">
-                        <label for="latitude">Enter Latitude:</label>
-                        <input type="text" id="latitude" name="latitude" required minlength="4" maxlength="8" size="10"
-                            placeholder="Enter Latitude" />
+        <label for="latitude">Enter Latitude:</label>
+        <input type="text" id="latitude" name="latitude" required minlength="4" maxlength="8" size="10"
+               placeholder="Enter Latitude" />
 
-                        <label for="longitude">Enter Longitude:</label>
-                        <input type="text" id="longitude" name="longitude" required minlength="4" maxlength="8"
-                            size="10" placeholder="Enter Longitude" />
+        <label for="longitude">Enter Longitude:</label>
+        <input type="text" id="longitude" name="longitude" required minlength="4" maxlength="8"
+               size="10" placeholder="Enter Longitude" />
 
-                        <button class="submit-button" id="submit-button" type="button">Submit</button>
-                        <button class="convert-button" id="convert-button" type="button">Convert</button><br>
-                        {% if current_user.is_authenticated %}
-                        <button id="save-button" type="button">Save location</button>
-                        {% endif %}
-
-                        <output name="zone" for="zone" id="zone"></output><br>
-                        <output name="easting" for="easting" id="easting"></output><br>
-                        <output name="northing" for="northing" id="northing"></output><br>
-                    </form>
+        <button class="submit-button" id="submit-button" type="button">Submit</button>
+        <button class="convert-button" id="convert-button" type="button">Convert</button><br>
+        {% if current_user.is_authenticated %}
+        <button id="save-button" type="button">Save location</button>
+        {% endif %}
+        <div id="utm-result" class="utm-result" hidden>
+            <h4>UTM coordinates</h4>
+            <dl>
+                <div><dt>Zone</dt><dd><output id="zone"></output></dd></div>
+                <div><dt>Easting</dt><dd><output id="easting"></output><span class="unit">m E</span></dd></div>
+                <div><dt>Northing</dt><dd><output id="northing"></output><span class="unit">m N</span></dd></div>
+            </dl>
+            <p id="utm-note" class="utm-note"></p>
+        </div>
+    </form>
 
                     <form id='circle-form'>
                         <label for="buffer">Enter Buffer for circle in meters</label>
@@ -60,6 +65,7 @@
                         <button class="import-list" id="import-list" type="button">Import List</button>
                         <button type="button" id="getSoilData">Get Soil Data</button>
                     </form>
+
                 </div>
                 <a id="Potsherd" class="navigation-button" href="{{ url_for('home') }}">Potsherd</a>
                     <div id="instructions">

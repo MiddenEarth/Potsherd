@@ -161,3 +161,59 @@ form button {
     position: static;
     align-self: flex-start;
 }
+
+/* ---------- Convert (UTM) result card ---------- */
+.utm-result {
+    margin-top: 8px;
+    padding: 10px 14px;
+    background: #281D0D;
+    border: 1px solid #C99A2E;
+    border-radius: 8px;
+    color: #D6C39B;
+}
+.utm-result[hidden] {
+    display: none;
+}
+.utm-result h4 {
+    margin: 0 0 6px;
+    font-size: 0.8em;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #C99A2E;
+}
+.utm-result dl {
+    margin: 0;
+}
+.utm-result dl > div {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    padding: 4px 0;
+    border-bottom: 1px solid rgba(214, 195, 155, 0.2);
+}
+.utm-result dl > div:last-child {
+    border-bottom: none;
+}
+.utm-result dt {
+    font-size: 0.85em;
+    opacity: 0.85;
+}
+.utm-result dd {
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+    font-weight: bold;
+    color: #FFFFFF;
+    text-align: right;
+}
+.utm-result .unit {
+    margin-left: 4px;
+    font-weight: normal;
+    font-size: 0.8em;
+    color: #C99A2E;
+}
+.utm-result .utm-note {
+    margin: 6px 0 0;
+    font-size: 0.75em;
+    opacity: 0.7;
+}
