@@ -171,7 +171,10 @@ function editList(span){
         otherPosition=0;
         newCoords=[polygonList[index][otherPosition],newValue]
     }
+    if (check(newCoords[0],newCoords[1]))
+        return;
     polygonList[index]=newCoords;
+    makePolygon();
     console.log("AFTER SPAN", polygonList);
 }
 
@@ -435,6 +438,7 @@ function importCords(){
         addToHtmlList(cord)
     }
     makePolygon();
+    importInput.value = "";
 }//End of function all the imported list will appear at the HTML list
 
 function swapCoords(list){
