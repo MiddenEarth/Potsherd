@@ -155,6 +155,7 @@ def register():
         user.set_password(password)
         db.session.add(user)
         db.session.commit()
+        flash('Account has been created, you may now sign in!')
         return redirect(url_for('home'))
 
     return render_template('register.html')
@@ -204,7 +205,7 @@ def reset_password(token):
     user = User.query.filter_by(reset_token=token).first()
 
     if user is None or not user.verify_reset_token(token):
-        flash('That reset link is invalid or has expired.')
+        flash('That reset link is invalid or has already expired.')
         return redirect(url_for('forgot_password'))
 
     if request.method == 'POST':
@@ -216,7 +217,7 @@ def reset_password(token):
             return render_template('reset_password.html', token=token)
 
         if not 8 <= len(password) <= 128:
-            flash('Password must be 8 to 128 characters.')
+            flash('Password must be at least 8 characters!')
             return render_template('reset_password.html', token=token)
 
         user.set_password(password)
