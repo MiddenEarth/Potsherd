@@ -80,21 +80,28 @@
             <div class="back">
                 <div class="back-content">
 
-                    <form id="coordinate-form" novalidate>
-                        <label for="latitude">Enter Latitude:</label>
-                        <input type="text" id="latitude" name="latitude" required size="10" placeholder="e.g. 34.2399930"/>
+                    <label for="form-selector"></label>
+                    <select id="form-selector">
+                        <option value="UTM" selected>UTM Converter</option>
+                        <option value="Circle" >Circle Maker</option>
+                        <option value="Polygon">Polygon Maker</option>
+                    </select>
 
-                        <label for="longitude">Enter Longitude:</label>
-                        <input type="text" id="longitude" name="longitude" required size="10" placeholder="e.g. -118.5293180"/>
+
+                    <form id="UTM-form" class="dynamic-form">
+                        <label for="latUTM">Enter Latitude:</label>
+                        <input type="text" id="latUTM" name="latitude" required size="10" placeholder="e.g. 34.2399930"/>
+
+                        <label for="longUTM">Enter Longitude:</label>
+                        <input type="text" id="longUTM" name="longitude" required size="10" placeholder="e.g. -118.5293180"/>
 
                         <div class="button-row">
                             <button class="submit-button" id="submit-button" type="button">Submit</button>
                             <button class="convert-button" id="convert-button" type="button">Convert</button>
                             {% if current_user.is_authenticated %}
-                                <button id="save-button" type="button">Save location</button>
+                            <button id="save-button" type="button">Save location</button>
                             {% endif %}
                         </div>
-
                         <div id="utm-result" class="utm-result" hidden>
                             <h4>UTM coordinates</h4>
                             <dl>
@@ -106,13 +113,25 @@
                         </div>
                     </form>
 
-                    <form id="circle-form" novalidate>
+
+                    <form id="Circle-form" class="dynamic-form" hidden>
+                        <label for="latCircle">Enter Latitude:</label>
+                        <input type="text" id="latCircle" name="latitude" required size="10" placeholder="e.g. 34.2399930"/>
+
+                        <label for="longCircle">Enter Longitude:</label>
+                        <input type="text" id="longCircle" name="longitude" required size="10" placeholder="e.g. -118.5293180"/>
                         <label for="buffer">Enter Buffer for Circle in Meters</label>
                         <input type="text" id="buffer" name="buffer" required minlength="4" maxlength="8" size="10" placeholder="Buffer in meters"/>
                         <button class="submit-button" id="circle-button" type="button">Make Circle</button>
                     </form>
 
-                    <form id="polygon-form" novalidate>
+
+                    <form id="Polygon-form" class="dynamic-form" hidden>
+                        <label for="latPolygon">Enter Latitude:</label>
+                        <input type="text" id="latPolygon" name="latitude" required size="10" placeholder="e.g. 34.2399930"/>
+
+                        <label for="longPolygon">Enter Longitude:</label>
+                        <input type="text" id="longPolygon" name="longitude" required size="10" placeholder="e.g. -118.5293180"/>
 
                         <div class="button-row">
                             <button class="submit-button" id="add-list" type="button">Add Coordinates</button>

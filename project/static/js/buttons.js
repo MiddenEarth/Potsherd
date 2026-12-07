@@ -8,8 +8,14 @@ import * as WMS from "./WMSQuery.js"
 //format of [coords]= [[lat,long],[latitude,longitude],...]
 
 // ALL HTML CONSTANTS--------------------
-const latitudeInput = document.getElementById('latitude');
-const longitudeInput = document.getElementById('longitude');
+const latUTM = document.getElementById('latUTM');
+const longUTM = document.getElementById('longUTM');
+
+const latCircle = document.getElementById('latCircle');
+const longCircle = document.getElementById('longCircle');
+
+const latPolygon = document.getElementById('latPolygon');
+const longPolygon = document.getElementById('longPolygon');
 
 const submitButton = document.getElementById('submit-button');
 const convertButton = document.getElementById('convert-button');
@@ -37,9 +43,12 @@ let lng = -118.5286373;
 let marker = L.marker([lat, lng]).addTo(existingOverlay);
 //Drawing ID
 
-latitudeInput.value = lat;       //SET for beginning
-longitudeInput.value =lng;     //SET for beginning
-
+latUTM.value = lat;       //SET for beginning
+longUTM.value =lng;     //SET for beginning
+latCircle.value = lat;       //SET for beginning
+longCircle.value =lng;     //SET for beginning
+latPolygon.value = lat;       //SET for beginning
+longPolygon.value =lng;     //SET for beginning
 //circle state tracks if there is a circle created
 let circle = null;  //Only null when there isn't a circle
 
@@ -62,8 +71,8 @@ let polygon=null;   //Only null when there isn't a polygon
 //AddList function for the addButton event listener
 //Handles adding a new pair of coordinates to markerList, polygonList and HTML list
 function addList() {
-    const latitude = parseFloat(latitudeInput.value);   //constant for latitude
-    const longitude = parseFloat(longitudeInput.value); //constant for longitude
+    const latitude = parseFloat(latPolygon.value);   //constant for latitude
+    const longitude = parseFloat(longPolygon.value); //constant for longitude
     if (check(latitude, longitude))     //Checking if lat and lon are in correct format
         return;                         //True=not in correct format so returns
 
@@ -185,7 +194,7 @@ function editList(span){
 //Function that converts latitude and longitude format into UTM coordinates.
 //output of:easting, northing, number and zone
 function convert(){
-    let latitude = parseFloat(latitudeInput.value);
+    let latitude = parseFloat(latUTM.value);
     //Zone Letter check
     let list = ["C", "D", "E", "F", "G", "H", "J", "K", "L", "M", "N", "P", "Q", "R", "S", "T", "U", "V", "W", "X"];
     let calc = Math.floor(latitude/8)+10;
@@ -198,7 +207,7 @@ function convert(){
     //special case for X from 72 to 84
     if(latitude<=84 && latitude>=72)
         zone_letter = list[19]//list[19]="X"
-    let longitude = parseFloat(longitudeInput.value);
+    let longitude = parseFloat(longUTM.value);
     let south_hemisphere = false
     //if latitude is negative that means it's on south hemisphere
     //meaning you add 10,000,000 to the final northing
@@ -239,8 +248,8 @@ function convert(){
 // Function to move the map
 function goToLocation() {
 
-    const latitude = parseFloat(latitudeInput.value);   //constant for latitude
-    const longitude = parseFloat(longitudeInput.value); //constant for longitude
+    const latitude = parseFloat(latUTM.value);   //constant for latitude
+    const longitude = parseFloat(longUTM.value); //constant for longitude
 
     if (check(latitude, longitude))     //Checking if lat and lon are in correct format
         return;                         //True=not in correct format so returns
@@ -263,8 +272,8 @@ function goToLocation() {
 //Circle Maker
 function makeCircle() {
     clearList();
-    const latitude = parseFloat(latitudeInput.value);   //constant for latitude
-    const longitude = parseFloat(longitudeInput.value); //constant for longitude
+    const latitude = parseFloat(latCircle.value);   //constant for latitude
+    const longitude = parseFloat(longCircle.value); //constant for longitude
     const buffer = parseFloat(buffer_input.value);      //constant for the buffer
     if (isNaN(buffer))      //If buffer is not a number return
         return;
@@ -495,14 +504,14 @@ function addDrawing(name,list,radius){
 submitButton.addEventListener('click', goToLocation);
 
 // Press Enter in latitude input
-latitudeInput.addEventListener('keydown', function(event) {
+latUTM.addEventListener('keydown', function(event) {
     if (event.key === 'Enter') {
         goToLocation();
     }
 });
 
 // Press Enter in longitude input
-longitudeInput.addEventListener('keydown', function(event) {
+longUTM.addEventListener('keydown', function(event) {
     if (event.key === 'Enter') {
         goToLocation();
     }
@@ -543,8 +552,8 @@ async function loadFinds() {
 }
 
 async function saveFind() {
-    const latitude = parseFloat(latitudeInput.value);
-    const longitude = parseFloat(longitudeInput.value);
+    const latitude = parseFloat(latUTM.value);
+    const longitude = parseFloat(longUTM.value);
 
     if (isNaN(latitude) || isNaN(longitude)) {
         alert('Enter a valid latitude and longitude first.');
@@ -578,3 +587,24 @@ document.getElementById("getSoilData")
         await WMS.GetSDASoilData();
 
     });
+
+
+const selector = document.getElementById('form-selector');
+const forms = document.querySelectorAll('.dynamic-form');
+
+selector.addEventListener('change', (event) => {
+    const selectedValue = event.target.value;
+
+    // 1. Hide all forms first
+    forms.forEach(form => {
+        form.hidden = true;
+    });
+
+    // 2. Show the matching form if a valid option is picked
+    if (selectedValue) {
+        const targetForm = document.getElementById(`${selectedValue}-form`);
+        if (targetForm) {
+            targetForm.hidden = false;
+        }
+    }
+});

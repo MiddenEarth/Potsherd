@@ -582,6 +582,10 @@ form button {
     color: #FFFFFF;
 }
 
+[hidden] {
+    display: none !important;
+}
+
 /* ---------- Book cover title: stamped gold with ornament rules ---------- */
 .title-block {
     width: 100%;
