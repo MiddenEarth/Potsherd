@@ -103,9 +103,11 @@ function addToHtmlList(cord){
     const latSpan = document.createElement('span');       //Setting the item's textContent to
     latSpan.className= 'coord-lat';                                       //[latitude,longitude] format
     latSpan.textContent= cord[0];
+    latSpan.contentEditable = true;
     const lngSpan = document.createElement('span');
     lngSpan.className= 'coord-lng';
     lngSpan.textContent= cord[1];
+    lngSpan.contentEditable = true;
     li.appendChild(latSpan);
     li.appendChild(lngSpan);
     //Setting the item's textContent to [latitude,longitude] format

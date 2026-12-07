@@ -164,7 +164,7 @@ def register():
         user.set_password(password)
         db.session.add(user)
         db.session.commit()
-        return redirect(url_for('login'))
+        return redirect(url_for('home'))
 
     return render_template('register.html')
 
@@ -182,29 +182,7 @@ def login():
         login_user(user)
         return redirect(url_for('home'))
 
-    return render_template('login.html')
-
-# @app.route('/forgot-password', methods=['GET', 'POST'])
-# def forgot_password():
-#     if request.method == 'POST':
-#         email = request.form['email'].strip().lower()
-#         user = User.query.filter_by(email=email).first()
-
-#         # Same message whether or not the email exists, so this page can't
-#         # be used to check which emails are registered
-#         if user:
-#             token = user.generate_reset_token()
-#             db.session.commit()
-
-#             # "Sending the email" — for now this just prints the link to
-#             # your terminal. Swap this out for a real email service later.
-#             reset_url = url_for('reset_password', token=token, _external=True)
-#             print(f'\nPASSWORD RESET LINK for {user.email}:\n{reset_url}\n')
-
-#         flash('If that email is registered, a reset link has been sent.')
-#         return render_template('forgot_password.html')
-
-#     return render_template('forgot_password.html')
+    return redirect(url_for('home'))
 
 @app.route('/forgot_password', methods=['GET', 'POST'])
 def forgot_password():
@@ -224,7 +202,7 @@ def forgot_password():
                 app.logger.exception('reset email failed')
         # same message whether or not the email exists, so nobody can probe for accounts
         flash('If that email is registered, a reset link has been sent.')
-        return redirect(url_for('login'))
+        return redirect(url_for('home'))
     return render_template('forgot_password.html')
 
 @app.route('/reset-password/<token>', methods=['GET', 'POST'])
@@ -251,7 +229,7 @@ def reset_password(token):
         user.clear_reset_token()
         db.session.commit()
         flash('Your password has been reset. You can log in now.')
-        return redirect(url_for('login'))
+        return redirect(url_for('home'))
 
     return render_template('reset_password.html', token=token)
 
