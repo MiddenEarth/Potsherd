@@ -505,3 +505,73 @@ form button {
     font-size: 0.75em;
     opacity: 0.7;
 }
+
+
+/* ---------- Added-coordinates list ---------- */
+#theList {
+    list-style: none;
+    margin: 0;
+    padding: 8px 12px;
+    background: #281D0D;
+    border: 1px solid #C99A2E;
+    border-radius: 8px;
+    color: #D6C39B;
+    max-height: 180px;
+    overflow-y: auto;
+}
+#theList:empty {
+    display: none;
+}
+#theList:not(:empty)::before {
+    content: "Coordinates";
+    display: block;
+    margin-bottom: 4px;
+    font-size: 0.8em;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #C99A2E;
+}
+#theList li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 0;
+    border-bottom: 1px solid rgba(214, 195, 155, 0.2);
+    font-size: 0.9em;
+    font-variant-numeric: tabular-nums;
+}
+#theList li:last-child {
+    border-bottom: none;
+}
+#theList .coord-lat,
+#theList .coord-lng {
+    flex: 1 1 0;
+    min-width: 0;
+    color: #FFFFFF;
+    font-weight: bold;
+}
+#theList .coord-lat::before,
+#theList .coord-lng::before {
+    font-weight: normal;
+    font-size: 0.75em;
+    margin-right: 4px;
+    color: #C99A2E;
+}
+#theList .coord-lat::before { content: "Lat"; }
+#theList .coord-lng::before { content: "Lng"; }
+#theList li button {
+    order: -1;                 /* the number badge shows first, though it is last in the HTML */
+    flex: none;
+    min-width: 26px;
+    height: 26px;
+    padding: 0;
+    border-radius: 50%;
+    background: #C99A2E;
+    color: #281D0D;
+    font-weight: bold;
+    font-size: 0.85em;
+}
+#theList li button:hover {
+    background: #8F1B15;
+    color: #FFFFFF;
+}

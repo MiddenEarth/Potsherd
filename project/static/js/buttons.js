@@ -99,7 +99,16 @@ function addToHtmlList(cord){
     const ul = document.getElementById('theList');  //constant for the list
     //creating an item for the list
     const li = document.createElement('li');        //constant of created item
-    li.textContent = '['+cord[0]+','+cord[1]+']';   //Setting the item's textContent to [latitude,longitude] format
+    //TEST ZONE
+    const latSpan = document.createElement('span');       //Setting the item's textContent to
+    latSpan.className= 'coord-lat';                                       //[latitude,longitude] format
+    latSpan.textContent= cord[0];
+    const lngSpan = document.createElement('span');
+    lngSpan.className= 'coord-lng';
+    lngSpan.textContent= cord[1];
+    li.appendChild(latSpan);
+    li.appendChild(lngSpan);
+    //Setting the item's textContent to [latitude,longitude] format
     ul.appendChild(li);                             //adding the item to the list
     //creating a button
     const button = document.createElement('button');    //constant of created button

@@ -31,16 +31,16 @@ const Soil = L.tileLayer.wms(
         attribution: "USDA NRCS Soil Data Access"
     }
 );
-export const existingOverlay = L.layerGroup();
+export const existingOverlay = L.layerGroup().addTo(map);
 
 const baseLayers = {
     "OpenStreetMap": OpenStreetMap,
-    "satellite": satellite
+    "Satellite": satellite
 };
 
 const overlays = {
     "Soil": Soil,
-    "DrawnItems":existingOverlay
+    "Drawn Items":existingOverlay
 };
 
 L.control.layers(baseLayers, overlays).addTo(map);
