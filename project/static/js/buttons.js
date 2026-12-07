@@ -104,10 +104,33 @@ function addToHtmlList(cord){
     latSpan.className= 'coord-lat';                                       //[latitude,longitude] format
     latSpan.textContent= cord[0];
     latSpan.contentEditable = true;
+    latSpan.value= number;
     const lngSpan = document.createElement('span');
     lngSpan.className= 'coord-lng';
     lngSpan.textContent= cord[1];
     lngSpan.contentEditable = true;
+    lngSpan.value= number;
+
+    [latSpan, lngSpan].forEach(span =>{
+        span.addEventListener('focus',() =>{
+            span.dataset.originValue = span.textContent;
+        });
+
+        span.addEventListener('keydown',(e) =>{
+            if(e.key === 'Enter'){
+                e.preventDefault();
+                span.blur();
+            }
+        });
+
+        span.addEventListener('blur', () =>{
+            if(span.textContent !== span.dataset.originValue){
+                editList(span);
+            }
+        });
+
+    });
+
     li.appendChild(latSpan);
     li.appendChild(lngSpan);
     //Setting the item's textContent to [latitude,longitude] format
@@ -127,6 +150,31 @@ function addToHtmlList(cord){
 }
 const utmResult = document.getElementById('utm-result');
 const utmNote   = document.getElementById('utm-note');
+
+function editList(span){
+
+    console.log("BEFORE SPAN",polygonList);
+    const oldValue = parseFloat(span.dataset.originalValue);
+    const newValue = parseFloat(span.textContent);
+    //changing marker's information
+    let position;
+    let otherPosition;
+    //[latitude 0,longitude 1]
+    const index = span.value;
+    let newCoords;
+    if(span.classList.contains('coord-lat')){
+        position=0;
+        otherPosition=1;
+        newCoords=[newValue,polygonList[index][otherPosition]]
+    } else if (span.classList.contains('coord-lng')){
+        position=1;
+        otherPosition=0;
+        newCoords=[polygonList[index][otherPosition],newValue]
+    }
+    polygonList[index]=newCoords;
+    console.log("AFTER SPAN", polygonList);
+}
+
 //Function that converts latitude and longitude format into UTM coordinates.
 //output of:easting, northing, number and zone
 function convert(){
