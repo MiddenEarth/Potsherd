@@ -629,3 +629,192 @@ form button {
     background: #C99A2E;
     transform: rotate(45deg);
 }
+
+/* ---------- Soil map unit list ---------- */
+#soilList {
+    width: 100%;
+    padding: 0 12px;
+    box-sizing: border-box;
+    overflow-y: auto;
+    min-height: 0;
+}
+
+.mu-card {
+    background: #281D0D;
+    border: 1px solid #C99A2E;
+    border-radius: 8px;
+    margin: 0 0 8px;
+    color: #D6C39B;
+    overflow: hidden;
+}
+button.mu-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 8px 10px;
+    background: transparent;
+    border-radius: 0;
+    text-align: left;
+    color: #FFFFFF;
+    font-size: 0.9em;
+}
+button.mu-header:hover { background: rgba(201,154,46,0.15); }
+
+.mu-symbol {
+    flex: none;
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: #C99A2E;
+    color: #281D0D;
+    font-size: 0.8em;
+    font-weight: bold;
+}
+.mu-name { flex: 1; min-width: 0; }
+.mu-arrow { color: #C99A2E; transition: transform 0.15s; }
+.mu-card.open .mu-arrow { transform: rotate(90deg); }
+
+.mu-components { padding: 2px 8px 8px; }
+button.cokey-button {
+    display: block;
+    width: 100%;
+    margin: 2px 0;
+    padding: 5px 6px;
+    background: transparent;
+    border-radius: 5px;
+    text-align: left;
+    color: #D6C39B;
+    font-size: 0.85em;
+}
+button.cokey-button:hover { background: rgba(201,154,46,0.15); }
+button.cokey-button.selected { background: rgba(201,154,46,0.28); }
+
+.co-top { display: flex; justify-content: space-between; gap: 8px; }
+.co-bar {
+    display: block;
+    height: 5px;
+    margin-top: 4px;
+    background: rgba(214,195,155,0.2);
+    border-radius: 3px;
+}
+.co-bar i {
+    display: block;
+    height: 5px;
+    background: #C99A2E;
+    border-radius: 3px;
+}
+
+/* ---------- Soil details card ---------- */
+#soilDetails {
+    width: 100%;
+    min-height: 0;
+    padding: 0 12px;
+    box-sizing: border-box;
+    overflow-y: auto;
+}
+#soilDetails > p {
+    text-align: center;
+    color: #4A3821;
+    font-size: 0.9em;
+}
+
+.soil-card {
+    margin: 0 0 8px;
+    padding: 10px 14px;
+    background: #281D0D;
+    border: 1px solid #C99A2E;
+    border-radius: 8px;
+    color: #D6C39B;
+}
+.soil-card h4 {
+    margin: 0 0 6px;
+    font-size: 0.75em;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #C99A2E;
+}
+.soil-facts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 12px;
+    margin: 0;
+}
+.soil-facts dt { font-size: 0.75em; color: #C99A2E; }
+.soil-facts dd {
+    margin: 0;
+    font-size: 0.9em;
+    font-weight: bold;
+    color: #FFFFFF;
+    overflow-wrap: anywhere;
+}
+.soil-empty { margin: 0; font-size: 0.85em; }
+
+.soil-table { width: 100%; border-collapse: collapse; font-size: 0.8em; }
+.soil-table th {
+    padding: 3px 4px;
+    text-align: left;
+    font-size: 0.85em;
+    font-weight: normal;
+    color: #C99A2E;
+    border-bottom: 1px solid rgba(214,195,155,0.3);
+}
+.soil-table td {
+    padding: 6px 4px;
+    color: #FFFFFF;
+    border-bottom: 1px solid rgba(214,195,155,0.15);
+    vertical-align: middle;
+}
+.soil-table tr:last-child td { border-bottom: none; }
+
+.tx { display: flex; height: 8px; min-width: 60px; border-radius: 2px; overflow: hidden; }
+.tx i { display: block; height: 8px; }
+.tx-nums { margin-top: 2px; font-size: 0.8em; color: #D6C39B; }
+.sand { background: #E0B347; }
+.silt { background: #A87518; }
+.clay { background: #8F1B15; }
+
+.tx-legend { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; font-size: 0.75em; color: #D6C39B; }
+.tx-legend span.sand, .tx-legend span.silt, .tx-legend span.clay { background: none; }
+.tx-legend span:before {
+    content: "";
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: 4px;
+    border-radius: 2px;
+}
+.tx-legend .sand:before { background: #E0B347; }
+.tx-legend .silt:before { background: #A87518; }
+.tx-legend .clay:before { background: #8F1B15; }
+
+/* ---------- Soil page titles (both pages share this) ---------- */
+#soilList h2,
+#soilDetails h2 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.6em;                 /* same height even if a component name wraps to 2 lines */
+    margin: 0 0 12px;
+    padding: 6px 0 0;
+    font-family: 'Cinzel', Georgia, serif;
+    font-weight: 700;
+    font-size: clamp(26px, 3.4vw, 42px);
+    letter-spacing: 0.08em;
+    line-height: 1.2;
+    text-align: center;
+    color: #8A5A12;
+    text-shadow: 0 1px 0 rgba(255,255,255,0.55);   /* pressed-into-paper highlight */
+    overflow-wrap: anywhere;
+}
+#soilList h2::after,
+#soilDetails h2::after {
+    content: "";
+    display: block;
+    width: 60%;
+    max-width: 200px;
+    height: 3px;
+    margin-top: 8px;
+    border-top: 1px solid #C99A2E;
+    border-bottom: 1px solid #C99A2E;
+}

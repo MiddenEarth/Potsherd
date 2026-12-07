@@ -221,8 +221,7 @@ function displayComponent(cokey) {
 }
 
 function displaySoilList(reports) {
-    const soilList =
-        document.getElementById("soilList");
+    const soilList = document.getElementById("soilList");
 
     soilList.innerHTML = `
         <h2>Soil Map Units</h2>
@@ -232,190 +231,172 @@ function displaySoilList(reports) {
         const mapUnit = report.mapUnit;
         const components = report.components || [];
 
-        const mukeySection =
-            document.createElement("div");
+        // One card per map unit
+        const card = document.createElement("div");
+        card.className = "mu-card";
 
-        const mukeyButton =
-            document.createElement("button");
+        // Header row: symbol badge, name, arrow
+        const header = document.createElement("button");
+        header.type = "button";
+        header.className = "mu-header";
+        header.innerHTML = `
+            <span class="mu-symbol">${mapUnit.musym || "?"}</span>
+            <span class="mu-name">${mapUnit.muname || "Unknown map unit"}</span>
+            <span class="mu-arrow">&#9656;</span>
+        `;
 
-        mukeyButton.textContent =
-            `${mapUnit.mukey} - ${mapUnit.muname || "Unknown map unit"}`;
-
-        const cokeyList =
-            document.createElement("div");
-
-        cokeyList.style.display = "none";
+        // Components, hidden until the header is clicked
+        const list = document.createElement("div");
+        list.className = "mu-components";
+        list.hidden = true;
 
         components.forEach(function(component) {
-            const cokeyButton =
-                document.createElement("button");
+            const pct = component.comppct_r;
+            const pctText = pct != null ? pct + "%" : "\u2014";
 
-            cokeyButton.className = "cokey-button";
-
-            cokeyButton.innerHTML = `
-                ${component.compname || "Unknown component"}
-                -
-                ${component.comppct_r ?? "Not reported"}%
+            const row = document.createElement("button");
+            row.type = "button";
+            row.className = "cokey-button";
+            row.innerHTML = `
+                <span class="co-top">
+                    <span>${component.compname || "Unknown component"}</span>
+                    <span>${pctText}</span>
+                </span>
+                <span class="co-bar"><i style="width:${pct ?? 0}%"></i></span>
             `;
 
-            cokeyButton.addEventListener(
-                "click",
-                function() {
-                    displayComponentDetails(
-                        mapUnit,
-                        component
-                    );
-                }
-            );
+            row.addEventListener("click", function() {
+                // Highlight only the component that was picked
+                soilList.querySelectorAll(".cokey-button.selected").forEach(function(b) {
+                    b.classList.remove("selected");
+                });
+                row.classList.add("selected");
 
-            cokeyList.appendChild(cokeyButton);
+                displayComponentDetails(mapUnit, component);
+            });
+
+            list.appendChild(row);
         });
 
-        mukeyButton.addEventListener(
-            "click",
-            function() {
-                cokeyList.style.display =
-                    cokeyList.style.display === "none"
-                        ? "block"
-                        : "none";
-            }
-        );
+        header.addEventListener("click", function() {
+            list.hidden = !list.hidden;
+            card.classList.toggle("open", !list.hidden);
+        });
 
-        mukeySection.appendChild(mukeyButton);
-        mukeySection.appendChild(cokeyList);
-
-        soilList.appendChild(mukeySection);
+        card.appendChild(header);
+        card.appendChild(list);
+        soilList.appendChild(card);
     });
 }
 
-function displayComponentDetails(
-    mapUnit,
-    component
-) {
-    const soilDetails =
-        document.getElementById("soilDetails");
+function displayComponentDetails(mapUnit, component) {
+    const soilDetails = document.getElementById("soilDetails");
 
-    const horizons =
-        component.horizons || [];
+    // Skip empty placeholder rows (components that have no horizon data)
+    const horizons = (component.horizons || []).filter(function(h) {
+        return h.chkey != null;
+    });
+
+    // One label/value pair
+    const fact = function(label, value) {
+        return `<div><dt>${label}</dt><dd>${value}</dd></div>`;
+    };
+
+    // Sand/silt/clay bar plus the exact numbers under it
+    const texture = function(h) {
+        const sand = h.sandtotal_r;
+        const silt = h.silttotal_r;
+        const clay = h.claytotal_r;
+
+        if (sand == null || silt == null || clay == null) {
+            return "\u2014";
+        }
+        return `
+            <div class="tx">
+                <i class="sand" style="width:${sand}%"></i>
+                <i class="silt" style="width:${silt}%"></i>
+                <i class="clay" style="width:${clay}%"></i>
+            </div>
+            <div class="tx-nums">${sand} / ${silt} / ${clay}</div>
+        `;
+    };
+
+    const profile = horizons.length === 0
+        ? `<p class="soil-empty">No horizon data reported.</p>`
+        : `
+            <table class="soil-table">
+                <thead>
+                    <tr>
+                        <th>Horizon</th>
+                        <th>Depth</th>
+                        <th>OM</th>
+                        <th>pH</th>
+                        <th>Texture</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${horizons.map(function(h) {
+            return `
+                            <tr>
+                                <td>${showValue(h.hzname)}</td>
+                                <td>${h.hzdept_r ?? "?"}\u2013${h.hzdepb_r ?? "?"} cm</td>
+                                <td>${showValue(h.om_r, "%")}</td>
+                                <td>${showValue(h.ph1to1h2o_r)}</td>
+                                <td>${texture(h)}</td>
+                            </tr>
+                        `;
+        }).join("")}
+                </tbody>
+            </table>
+            <div class="tx-legend">
+                <span class="sand">Sand</span>
+                <span class="silt">Silt</span>
+                <span class="clay">Clay</span>
+                <span>(% sand / silt / clay)</span>
+            </div>
+        `;
 
     soilDetails.innerHTML = `
-        <h2>
-            ${component.compname || "Unknown component"}
-        </h2>
+        <h2>${component.compname || "Unknown component"}</h2>
 
-        <h3>Map Unit</h3>
+        <div class="soil-card">
+            <h4>Map unit</h4>
+            <dl class="soil-facts">
+                ${fact("Name", showValue(mapUnit.muname))}
+                ${fact("Symbol", showValue(mapUnit.musym))}
+                ${fact("MUKEY", showValue(mapUnit.mukey))}
+                ${fact("COKEY", showValue(component.cokey))}
+            </dl>
+        </div>
 
-        <p>
-            <strong>MUKEY:</strong>
-            ${mapUnit.mukey}
-        </p>
+        <div class="soil-card">
+            <h4>Component</h4>
+            <dl class="soil-facts">
+                ${fact("Percent of unit", showValue(component.comppct_r, "%"))}
+                ${fact("Major component", showValue(component.majcompflag))}
+                ${fact("Drainage", showValue(component.drainagecl))}
+                ${fact("Hydric rating", showValue(component.hydricrating))}
+                ${fact("Hydrologic group", showValue(component.hydgrp))}
+                ${fact("Runoff", showValue(component.runoff))}
+            </dl>
+        </div>
 
-        <p>
-            <strong>Map unit name:</strong>
-            ${mapUnit.muname || "Not reported"}
-        </p>
-
-        <p>
-            <strong>Map symbol:</strong>
-            ${mapUnit.musym || "Not reported"}
-        </p>
-
-        <h3>Component Information</h3>
-
-        <p>
-            <strong>COKEY:</strong>
-            ${component.cokey}
-        </p>
-
-        <p>
-            <strong>Percent of map unit:</strong>
-            ${component.comppct_r ?? "Not reported"}%
-        </p>
-
-        <p>
-            <strong>Major component:</strong>
-            ${component.majcompflag ?? "Not reported"}
-        </p>
-
-        <p>
-            <strong>Drainage class:</strong>
-            ${component.drainagecl ?? "Not reported"}
-        </p>
-
-        <p>
-            <strong>Hydric rating:</strong>
-            ${component.hydricrating ?? "Not reported"}
-        </p>
-
-        <p>
-            <strong>Hydrologic group:</strong>
-            ${component.hydgrp ?? "Not reported"}
-        </p>
-
-        <p>
-            <strong>Runoff:</strong>
-            ${component.runoff ?? "Not reported"}
-        </p>
-
-        <h3>Typical Profile</h3>
-
-        <table border="1" cellpadding="6">
-            <thead>
-                <tr>
-                    <th>Horizon</th>
-                    <th>Depth</th>
-                    <th>Organic Matter</th>
-                    <th>pH</th>
-                    <th>Sand</th>
-                    <th>Silt</th>
-                    <th>Clay</th>
-                </tr>
-            </thead>
-
-            <tbody>
-                ${horizons.map(function(horizon) {
-        return `
-                        <tr>
-                            <td>
-                                ${horizon.hzname ?? "Not reported"}
-                            </td>
-
-                            <td>
-                                ${horizon.hzdept_r ?? "?"}
-                                -
-                                ${horizon.hzdepb_r ?? "?"}
-                                cm
-                            </td>
-
-                            <td>
-                                ${horizon.om_r ?? "Not reported"}%
-                            </td>
-
-                            <td>
-                                ${horizon.ph1to1h2o_r ?? "Not reported"}
-                            </td>
-
-                            <td>
-                                ${horizon.sandtotal_r ?? "Not reported"}%
-                            </td>
-
-                            <td>
-                                ${horizon.silttotal_r ?? "Not reported"}%
-                            </td>
-
-                            <td>
-                                ${horizon.claytotal_r ?? "Not reported"}%
-                            </td>
-                        </tr>
-                    `;
-    }).join("")}
-            </tbody>
-        </table>
+        <div class="soil-card">
+            <h4>Typical profile</h4>
+            ${profile}
+        </div>
     `;
 }
 
-
 function showValue(value, unit = "") {
+    if (value === null || value === undefined || value === "") {
+        return "\u2014";   // a dash for missing values
+    }
+    return `${value}${unit}`;
+}
+
+
+/*function showValue(value, unit = "") {
     if (
         value === null ||
         value === undefined ||
@@ -425,7 +406,7 @@ function showValue(value, unit = "") {
     }
 
     return `${value}${unit}`;
-}
+}*/
 
 
 
