@@ -2,6 +2,8 @@
 import {map} from "./map.js" //The map variable, displays all the things inside the map
 import {drawingList} from "./draw.js"
 import {existingOverlay} from "./map.js"
+import * as WMS from "./WMSQuery.js"
+
 //format of [id:number,name:String,coorIndex:[[coords]],radius:null/number]
 //format of [coords]= [[lat,long],[latitude,longitude],...]
 
@@ -555,3 +557,12 @@ if (isLoggedIn && saveButton) {
     saveButton.addEventListener('click', saveFind);
     loadFinds();
 }
+
+// GET SOIL DATA BUTTON ---------------------------------------------------------------------------------------------
+document.getElementById("getSoilData")
+    .addEventListener("click", async function (e) {
+        e.preventDefault();
+
+        await WMS.GetSDASoilData();
+
+    });

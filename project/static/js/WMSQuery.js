@@ -148,10 +148,6 @@ export async function GetSDASoilData() {
 
         } catch (error) { console.log("Soil-data operation failed:", error); }
     }
-
-    if (dataSelected.value === "ecoRegions") {
-
-    }
 }
 
 

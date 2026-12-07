@@ -1,6 +1,8 @@
 //IMPORT -------------------------------------------------------
 import {map} from "./map.js"    //The map variable, displays all the things inside the map
 import {existingOverlay} from "./map.js"
+import {FetchBboxSoilWMS} from "./WMSQuery.js";
+
 //EXPORT ------------------------------------------------------
 export let drawingList = [];
 //format of [id:number,name:String,coorIndex:[[coords]],radius:null/number]
@@ -129,3 +131,53 @@ map.on(L.Draw.Event.DELETED, function(event) {
 //DELETED EVENT ---------------------------------------------------------------
 
 //EVENTS FOR drawControl-----------------------------------------------------
+
+// CREATES UNIT POLYGONS FOR MAP -------------------------------------------------------------
+
+export async function MakeSoilMapUnits() {
+
+    const firstDrawing = drawingList[0];
+
+    let userArea;
+
+    // Circle
+    if (firstDrawing.radius != null) {
+
+        userArea = turf.circle(
+            firstDrawing.coordinates,
+            firstDrawing.radius,
+            {
+                steps: 64,
+                units: "meters"
+            }
+        );
+    }
+
+    console.log("DRAWING AREA: ", userArea);
+    const bbox = turf.bbox(userArea);
+
+
+    const soilData = await FetchBboxSoilWMS(bbox);
+
+    // Stylization of Map Unit region selection
+    console.log("BBOX BOUNDARIES: ", bbox);
+    const soilLayer = L.geoJSON(soilData, {
+        style: {
+            color: "red",
+            weight: 2,
+            fillColor: "orange",
+            fillOpacity: 0.4
+        },
+
+        // Display Mukey, Symbol, and Acres Area on Map selection (click)
+        onEachFeature: (feature, layer) => {
+            layer.bindPopup(`
+            <b>MUKEY:</b> ${feature.properties.mukey}<br>
+            <b>Symbol:</b> ${feature.properties.musym}<br>
+            <b>Area:</b> ${feature.properties.muareaacres} acres
+        `);
+        }
+    });
+
+    soilLayer.addTo(map);
+}
