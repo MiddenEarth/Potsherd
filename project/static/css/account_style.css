@@ -1,0 +1,169 @@
+/* Shared look for the register, forgot password and reset password pages.
+   Same pieces as the book cover sign-in: leather cover, gold POTSHERD title, dark panel. */
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 24px;
+    font-family: 'Poppins', system-ui, sans-serif;
+    background: #2D2B28;
+}
+
+/* Heritage photo behind the card, darkened so the card stands out */
+.backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: #2D2B28;
+}
+.backdrop img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.45);
+}
+
+/* The card is a small piece of the book cover */
+.auth-card {
+    width: 100%;
+    max-width: 420px;
+    padding: 28px 28px 24px;
+    background: url('images/cover.jpg') center / cover;
+    border-radius: 12px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55);
+}
+
+/* POTSHERD title with the same rules and ornaments as the cover */
+.title-rule {
+    width: 70%;
+    height: 3px;
+    margin: 0 auto;
+    border-top: 1px solid #C99A2E;
+    border-bottom: 1px solid #C99A2E;
+}
+.title-ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 8px 0;
+}
+.title-ornament i {
+    display: block;
+    width: 70px;
+    height: 2px;
+    background: #C99A2E;
+}
+.title-ornament b {
+    display: block;
+    width: 8px;
+    height: 8px;
+    background: #C99A2E;
+    transform: rotate(45deg);
+}
+.book-title {
+    margin: 0;
+    padding-left: 0.14em;                 /* balances the letter-spacing so it stays centered */
+    font-family: 'Cinzel', Georgia, serif;
+    font-weight: 900;
+    font-size: 34px;
+    letter-spacing: 0.14em;
+    line-height: 1.05;
+    text-align: center;
+    color: #D4A437;
+    text-shadow: 0 -1px 0 #120C07, 0 1px 0 #9A6A20;
+}
+
+/* Dark panel holding the form, like the cover's sign-in box */
+.panel {
+    margin-top: 20px;
+    padding: 22px 22px 18px;
+    background: #331800;
+    border: 1px solid #212121;
+    border-radius: 14px;
+}
+.panel h1 {
+    margin: 0 0 4px;
+    font-size: 22px;
+    text-align: center;
+    color: #C99A2E;
+}
+.panel .hint {
+    margin: 0 0 14px;
+    font-size: 14px;
+    text-align: center;
+    color: #D6C39B;
+}
+
+.flash {
+    margin: 0 0 12px;
+    padding: 8px 10px;
+    font-size: 14px;
+    text-align: center;
+    color: #F3A770;
+    background: rgba(143, 27, 21, 0.25);
+    border: 1px solid #8F1B15;
+    border-radius: 8px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+}
+label {
+    margin-top: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #C99A2E;
+}
+input {
+    margin-top: 4px;
+    padding: 10px 12px;
+    font-size: 15px;
+    color: #1A130D;
+    background: #F4EBDD;
+    border: 1px solid #89714D;
+    border-radius: 8px;
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+input:focus {
+    border-color: #C99A2E;
+    box-shadow: 0 0 0 3px rgba(201, 154, 46, 0.3);
+}
+button {
+    font-family: inherit;
+    margin-top: 18px;
+    padding: 11px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #fff;
+    background: #8F1B15;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+button:hover {
+    background: #A87518;
+}
+
+.links {
+    margin-top: 16px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+}
+.links a {
+    color: #C99A2E;
+    text-decoration: none;
+}
+.links a:hover {
+    color: #F3A770;
+    text-decoration: underline;
+}
