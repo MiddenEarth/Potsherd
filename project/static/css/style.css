@@ -368,7 +368,8 @@ Buttons
 #Button-1,
 #Button-2,
 #Button-3,
-#Button-4 {
+#Button-4,
+#Button-5 {
     position: fixed;
     z-index: 100;
 }
@@ -441,6 +442,11 @@ form button {
 #Button-4 {
     right: 10px;
     top: calc(10px + 3 * 6vh);
+}
+
+#Button-5 {
+    right: 10px;
+    top: calc(10px + 4 * 6vh);
 }
 
 /* May be removed later, related to buttons on the front page... */
@@ -574,4 +580,48 @@ form button {
 #theList li button:hover {
     background: #8F1B15;
     color: #FFFFFF;
+}
+
+/* ---------- Book cover title: stamped gold with ornament rules ---------- */
+.title-block {
+    width: 100%;
+}
+.book-title {
+    font-family: 'Cinzel', Georgia, serif;
+    font-weight: 900;
+    font-size: clamp(26px, 3.6vw, 52px);
+    letter-spacing: 0.14em;
+    padding: 2px 0 2px 0.14em;   /* left padding balances the trailing letter-spacing so it stays centered */
+    line-height: 1.05;
+    color: #D4A437;
+    text-shadow: 0 -1px 0 #120C07, 0 1px 0 #9A6A20;   /* dark edge above, light edge below = pressed in */
+    text-rendering: geometricPrecision;
+    -webkit-font-smoothing: antialiased;
+}
+.title-rule {
+    width: 70%;
+    height: 3px;
+    margin: 0 auto;
+    border-top: 1px solid #C99A2E;
+    border-bottom: 1px solid #C99A2E;
+}
+.title-ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 10px 0;
+}
+.title-ornament i {
+    display: block;
+    height: 2px;
+    width: clamp(40px, 8vw, 110px);
+    background: #C99A2E;
+}
+.title-ornament b {
+    display: block;
+    width: 9px;
+    height: 9px;
+    background: #C99A2E;
+    transform: rotate(45deg);
 }

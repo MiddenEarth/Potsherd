@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Potsherd</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.4/leaflet.draw.css">
@@ -42,7 +43,13 @@
         <div class="page" id="p1">
             <div class="front">
                 <div class="front-content">
-                    <h2>POTSHERD</h2>
+                    <div class="title-block">
+                        <div class="title-rule"></div>
+                        <div class="title-ornament"><i></i><b></b><i></i></div>
+                        <h2 class="book-title">POTSHERD</h2>
+                        <div class="title-ornament"><i></i><b></b><i></i></div>
+                        <div class="title-rule"></div>
+                    </div>
                     {% if current_user.is_authenticated %}
                     <div id="login" class="login">
                         <h2>Welcome, {{ current_user.username }}</h2>
@@ -170,7 +177,9 @@
     <button id="Button-2">Dirt and Soil Data</button>
     <button id="Button-3">Vegetable Studies</button>
     <button id="Button-4">About/Contact</button>
+    <button id="Button-5" onclick="window.location.href = '{{ url_for('topo') }}'">TopoView Map</button>
     <button id="Next-btn">Next</button>
+
 
     <!--NEW TOPO TEST BUTTON--->
     <!--<button onclick="window.location.href = 'topo.html'">
