@@ -4,7 +4,7 @@
 // FETCH SOIL WMS VIA MUKEY -----------------------------------------------------------------------------------------
 import {MakeSoilMapUnits} from "./draw.js";
 import {FetchSoilWFS} from "./WFSQuery.js";
-import {dataSelected} from "./buttons.js";
+
 import {map} from "./map.js";
 
 export async function FetchMukeySoilWMS(mukeys) {
@@ -133,7 +133,6 @@ export function DisplayEcoregions() {
 // RETRIEVE SDA SOIL DATA -------------------------------------------------------------------------------------------
 
 export async function GetSDASoilData() {
-    if (dataSelected.value === "sdaData") {
         // Need Try-Catch in case getSoilData fails, QuerySoilByMukey() still works.
         try {
 
@@ -147,7 +146,6 @@ export async function GetSDASoilData() {
             }
 
         } catch (error) { console.log("Soil-data operation failed:", error); }
-    }
 }
 
 

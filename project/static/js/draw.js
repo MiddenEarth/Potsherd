@@ -141,16 +141,22 @@ export async function MakeSoilMapUnits() {
     let userArea;
 
     // Circle
-    if (firstDrawing.radius != null) {
-
+    if (firstDrawing.name === "Circle") {
         userArea = turf.circle(
-            firstDrawing.coordinates,
+            firstDrawing.coordIndex,
             firstDrawing.radius,
             {
                 steps: 64,
                 units: "meters"
             }
         );
+    } else if (firstDrawing.name === "Rectangle" || firstDrawing.name === "Polygon") {
+        userArea = turf.polygon(
+            firstDrawing.coordIndex
+        );
+    } else {
+        console.error("Unknown drawing type:", firstDrawing.name);
+        return;
     }
 
     console.log("DRAWING AREA: ", userArea);
