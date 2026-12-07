@@ -818,3 +818,30 @@ button.cokey-button.selected { background: rgba(201,154,46,0.28); }
     border-top: 1px solid #C99A2E;
     border-bottom: 1px solid #C99A2E;
 }
+/* ---------- Log out button (inside the signed-in card) ---------- */
+.login .logout-button {
+    display: block;
+    margin-top: 0.75em;
+    padding: 0.7em;
+    text-align: center;
+    text-decoration: none;
+    font-weight: 600;
+    color: #C99A2E;
+    background: transparent;
+    border: 1px solid #C99A2E;
+    border-radius: 0.5em;
+    transition: background 0.15s, color 0.15s;
+}
+.login .logout-button::after {
+    content: "\2192";                 /* right arrow */
+    display: inline-block;
+    margin-left: 0.5em;
+    transition: transform 0.15s;
+}
+.login .logout-button:hover {
+    background: #C99A2E;
+    color: #281D0D;
+}
+.login .logout-button:hover::after {
+    transform: translateX(4px);
+}

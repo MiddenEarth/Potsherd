@@ -94,30 +94,6 @@ def _normalize(feature):
     }
     return feature
 
-'''def _normalize(feature):
-    print("RAW PROPERTIES:", feature.get('properties'))
-    p = feature.get('properties') or {}
-
-    # If the service sent no usable shape, draw the sheet's bounding box instead.
-    g = feature.get('geometry')
-    if not g or not g.get('coordinates'):
-        n, s, w, e = p.get('N_Lat'), p.get('S_Lat'), p.get('W_Long'), p.get('E_Long')
-        if None not in (n, s, w, e):
-            feature['geometry'] = {
-                'type': 'Polygon',
-                'coordinates': [[[w, s], [e, s], [e, n], [w, n], [w, s]]],
-            }
-
-    feature['properties'] = {
-        'map_name':     p.get('Map_Name') or p.get('Name_1') or p.get('Map_Name1'),
-        'imprint_year': p.get('Edit_Year'),
-        'map_scale':    p.get('Map_Scale'),
-        'scan_id':      p.get('Scan_ID1'),
-        'drg_name':     p.get('File_name'),
-    }
-    return feature
-'''
-
 @app.route('/api/topoview', methods=['GET'])
 def topoview():
     try:
@@ -142,15 +118,30 @@ def topoview():
     features.sort(key=lambda f: f['properties'].get('imprint_year') or 0, reverse=True)
     return jsonify({'type': 'FeatureCollection', 'features': features})
 
+USERNAME_RE = re.compile(r'[A-Za-z0-9_.-]{3,30}')
+EMAIL_RE = re.compile(r'[^@\s]+@[^@\s]+\.[^@\s]+')
+
+def validate_registration(username, email, password):
+    """Returns an error message, or None if everything is fine."""
+    if not username or not email or not password:
+        return 'All fields are required.'
+    if not USERNAME_RE.fullmatch(username):
+        return 'Username must be 3 to 30 characters: letters, numbers, dots, dashes or underscores.'
+    if len(email) > 100 or not EMAIL_RE.fullmatch(email):
+        return 'Enter a valid email address.'
+    if len(password) < 8 or len(password) > 128:
+        return 'Password must be 8 to 128 characters.'
+    return None
+
 @app.route('/register', methods=['GET', 'POST'])
 def register():
     if request.method == 'POST':
         username = request.form['username'].strip()
         email = request.form['email'].strip().lower()
         password = request.form['password']
-
-        if not username or not email or not password:
-            flash('All fields are required.')
+        error = validate_registration(username, email, password)
+        if error:
+            flash(error)
             return render_template('register.html')
 
         existing = User.query.filter(
@@ -173,6 +164,9 @@ def login():
     if request.method == 'POST':
         username = request.form['username'].strip()
         password = request.form['password']
+        if len(username) > 100 or len(password) > 128:
+            flash('Invalid username or password.')
+            return redirect(url_for('home'))
 
         user = User.query.filter_by(username=username).first()
         if user is None or not user.check_password(password):
@@ -221,8 +215,8 @@ def reset_password(token):
             flash('Passwords do not match.')
             return render_template('reset_password.html', token=token)
 
-        if len(password) < 8:
-            flash('Password must be at least 8 characters.')
+        if not 8 <= len(password) <= 128:
+            flash('Password must be 8 to 128 characters.')
             return render_template('reset_password.html', token=token)
 
         user.set_password(password)
