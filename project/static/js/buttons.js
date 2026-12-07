@@ -89,7 +89,7 @@ function addToMarkerList(cord){
     marker.addTo(existingOverlay);  //Adds created marker to the map
     //number is how many markers are inside the list of markerList
     let number = (markerList.length+1).toString();  //Creates a string of the length of markerList
-    marker.bindPopup('['+cord[0]+','+cord[1]+']'+number).openPopup();   //Displays on the map e.g:[lat,lon] 1
+    marker.bindPopup(number).openPopup();   //Displays on the map e.g: 1
     markerList.push(marker);    //Adds the marker to the markerList
 }
 
@@ -146,7 +146,7 @@ function addToHtmlList(cord){
         e.preventDefault(); //Prevents from reloading page on use
         //Points at its own value and removes that number item
         document.getElementById('theList').childNodes[e.target.value-1].remove();
-        formatList(e.target.value-1)    //After removed format the list based on what was removed
+        formatList(e.target.value-1,false)    //After removed format the list based on what was removed
     })//At the end of this function the list will show everything but the removed item
     li.appendChild(button); //This links the button to the item instead of the list
 }
@@ -154,30 +154,32 @@ const utmResult = document.getElementById('utm-result');
 const utmNote   = document.getElementById('utm-note');
 
 function editList(span){
-
-    console.log("BEFORE SPAN",polygonList);
-    const oldValue = parseFloat(span.dataset.originalValue);
+    const oldValue = parseFloat(span.dataset.originValue);
     const newValue = parseFloat(span.textContent);
     //changing marker's information
-    let position;
+    let lat;
+    let long;
     let otherPosition;
     //[latitude 0,longitude 1]
-    const index = span.value;
+    const index = span.value-1;
     let newCoords;
     if(span.classList.contains('coord-lat')){
-        position=0;
         otherPosition=1;
-        newCoords=[newValue,polygonList[index][otherPosition]]
+        lat = newValue;
+        long=polygonList[index][otherPosition];
     } else if (span.classList.contains('coord-lng')){
-        position=1;
         otherPosition=0;
-        newCoords=[polygonList[index][otherPosition],newValue]
+        lat = polygonList[index][otherPosition];
+        long=newValue;
     }
-    if (check(newCoords[0],newCoords[1]))
+    if (check(lat,long)){
+        span.textContent=oldValue+'';
         return;
-    polygonList[index]=newCoords;
+    }
+    polygonList[index][0]=lat;
+    polygonList[index][1]=long;
     makePolygon();
-    console.log("AFTER SPAN", polygonList);
+    formatList(index,true);
 }
 
 //Function that converts latitude and longitude format into UTM coordinates.
@@ -313,13 +315,20 @@ function makePolygon() {
     polygon = L.polygon(polygonList);   //creates a polygon with coordinates(polygonList)
     polygon.addTo(existingOverlay);                 //Displays polygon object on the map
     map.fitBounds(polygon.getBounds()); //Sets the map to view the polygon object
-    let list = polygonList;
-    list.push(list[0]);
-    addDrawing("Polygon",list,null);
+    addDrawing("Polygon",polygonList,null);
 }
 
 //changes HTML list to the order of the new list (after removing an item inside the list)
-function formatList(number){
+function formatList(number,edit){
+    if(edit){
+        markerList[number].removeFrom(existingOverlay);
+        //cord[0] is latitude, cord[1] is longitude
+        let marker = L.marker([polygonList[number][0],polygonList[number][1]]);   //Sets marker with the given latitude and longitude
+        marker.addTo(existingOverlay);  //Adds created marker to the map
+        markerList[number]=marker;
+        marker.bindPopup((number+1).toString()).openPopup();   //Displays on the map e.g: 1
+        return
+    }
     //number is the position of the changed item in theList
     const ul = document.getElementById('theList');  //constant of theList element
     const numberOfChildren = ul.children.length;    //constant of how many children theList element has
@@ -328,7 +337,10 @@ function formatList(number){
         ul.childNodes[i].lastChild.value = (i+1).toString();    //also change the value to the correct one
     }
     //number is the one deleted from theList
-    markerList[number].removeFrom(existingOverlay); //removes it from the map
+
+
+    //removes it from the map
+    markerList[number].removeFrom(existingOverlay);
     for (let i = number; i < markerList.length; i++) {//for each marker in the markerList starting at number
         markerList[i].bindPopup(i.toString());  //changes the popup to the correct one
     }
@@ -464,11 +476,11 @@ function addDrawing(name,list,radius){
     }
     if(name==="Polygon"){
         const coords = swapCoords(list);
+        coords.push(coords[0]);
         drawing.coordIndex = [coords];
     }
     //drawing is at one point of the list (createdID)
     drawingList[id]=drawing;
-    console.log(drawingList);
 }
 
 //FUNCTIONS ----------------------------------------------------------------------------------------------------------
