@@ -226,6 +226,7 @@
             const sheetLayers = footprintLayer.getLayers();   // same order as the list
             let selectedIndex = null;
             let selectedLayer = null;
+            let selectedOverlay = null;   // the map image drawn inside the blue box
 
             function selectMap(index) {
                 // Remove whatever was drawn for the previous pick.
@@ -233,14 +234,44 @@
                     map.removeLayer(selectedLayer);
                     selectedLayer = null;
                 }
+                if (selectedOverlay){
+                    map.removeLayer(selectedOverlay);
+                    selectedOverlay = null;
+                }
 
                 // Clicking the picked map again clears the selection.
                 if (index === selectedIndex) {
                     selectedIndex = null;
-                } else {
+                } else
+                {
                     selectedIndex = index;
                     selectedLayer = sheetLayers[index].addTo(map);
                     map.fitBounds(selectedLayer.getBounds());
+                const p = response.features[index].properties;
+                const b = selectedLayer.getBounds();
+
+                if (p.imprint_year && p.map_scale)
+                {
+                    // Image size must match the box's shape on the map
+                    const sw = L.CRS.EPSG3857.project(b.getSouthWest());
+                    const ne = L.CRS.EPSG3857.project(b.getNorthEast());
+                    const width = 1200;
+                    const height = Math.round(width * (ne.y - sw.y) / (ne.x - sw.x));
+
+                    const where = `Imprint_Year = ${Number(p.imprint_year)} AND Map_Scale = ${Number(p.map_scale)}`;
+                    const url =
+                        "https://historical1.arcgis.com/arcgis/rest/services/USA_Historical_Topo_Maps/ImageServer/exportImage" +
+                        "?f=image&format=jpgpng&bboxSR=3857&imageSR=3857" +
+                        `&bbox=${sw.x},${sw.y},${ne.x},${ne.y}` +
+                        `&size=${width},${height}` +
+                        "&mosaicRule=" + encodeURIComponent(JSON.stringify({where: where}));
+
+                    selectedOverlay = L.imageOverlay(url, b).addTo(map);
+                    selectedOverlay.bringToBack();   // keeps the blue outline on top of the image
+                    selectedOverlay.on("error", function () {
+                        console.log("Preview image failed to load:", url);
+                    });
+                }
                 }
 
                 // Highlight the picked row in the list.

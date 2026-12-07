@@ -43,7 +43,7 @@
                         <div class="title-rule"></div>
                     </div>
                     {% if current_user.is_authenticated %}
-                    <div id="login" class="login">
+                    <div id="login-signed-in" class="login">
                         <h2>Welcome, {{ current_user.username }}</h2>
                         <p class="flash">You are signed in.</p>
                         <a class="logout-button" href="{{ url_for('logout') }}">Log out</a>
